@@ -1,215 +1,431 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Northstar Home · Amazon seller dashboard (fictional demo)</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Northstar Home — Amazon: profit AE and SA (fictional demo)</title>
+<link rel="icon" href="data:,">
 <style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--pri:#1d4ed8;--pri2:#dbeafe;--red:#dc2626;--redbg:#fef2f2;--grn:#059669;--grnbg:#ecfdf5;--amb:#d97706;--ambbg:#fffbeb;--hdr:#0b1f3a}
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f7;color:#142b33;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:#102f37;color:#fff;padding:26px max(20px,calc((100vw - 1160px)/2)) 22px}
-header small{letter-spacing:.17em;color:#9edbd3;text-transform:uppercase}
-header a{color:#9edbd3;font-size:13px;text-decoration:none}
-h1{font-size:clamp(24px,4.4vw,36px);margin:6px 0 4px}
-header p{margin:0;color:#c5dde0;max-width:820px}
-.banner{background:#fff0da;color:#674415;border-bottom:1px solid #f0d9ae;padding:9px max(20px,calc((100vw - 1160px)/2));font-size:13px}
-main{max-width:1160px;margin:auto;padding:16px 20px 40px}
-.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:4px 0 14px;position:sticky;top:0;z-index:5;background:#f1f5f7;padding:10px 0}
-.controls label{font-size:12px;color:#49636b;text-transform:uppercase;letter-spacing:.08em;margin-right:6px}
-.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
-button,select{font:inherit;padding:8px 12px;border:1px solid #c6d5d9;border-radius:9px;background:#fff;color:inherit;cursor:pointer}
-button[aria-pressed=true]{background:#17665d;color:#fff;border-color:#17665d}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:8px 0}
-.card,section{background:#fff;border:1px solid #dae5e7;border-radius:15px;padding:16px}
-section{margin:14px 0}
-h2{margin:0 0 4px;font-size:19px}
-.sub{color:#49636b;font-size:13px;margin:0 0 12px}
-.card .l{font-size:12px;color:#49636b;text-transform:uppercase;letter-spacing:.07em}
-.card strong{display:block;font-size:22px;margin:6px 0 2px;font-variant-numeric:tabular-nums}
-.card .d{font-size:12px;color:#49636b}
-.up{color:#17665d}.dn{color:#ac3f2c}
-.pair{display:grid;grid-template-columns:1fr;gap:0}.pair>section{min-width:0}
-svg{width:100%;height:auto;display:block}
-.scroll{overflow:auto;max-height:520px}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:right;padding:8px;border-bottom:1px solid #e2ebed;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-th{font-size:12px;color:#49636b;text-transform:uppercase;letter-spacing:.05em;position:sticky;top:0;background:#fff;cursor:pointer}
-tfoot td{font-weight:700;border-top:2px solid #c6d5d9}
-tr.dim td{color:#9aaab0}
-td.l2{text-align:left}
-.asin{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#49636b}
-.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px}
-.pill.ok{background:#e0f1ee;color:#17665d}.pill.low{background:#fde3df;color:#ac3f2c}.pill.over{background:#fff0da;color:#8a5a10}
-.bar{height:8px;border-radius:5px;background:#17665d;min-width:2px}
-.chk{font-size:13px;color:#49636b;margin-top:8px}
-.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#49636b;margin-bottom:6px}
-.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-footer{color:#49636b;font-size:13px;margin-top:18px}
-a{color:#17665d}
-@media(max-width:760px){.pair{grid-template-columns:1fr}main{padding:12px}.cards{grid-template-columns:1fr 1fr}.card strong{font-size:18px}}
-</style></head>
+html,body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--pri)}
+header.top{background:var(--hdr);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+header.top h1{font-size:18px;margin:0;font-weight:650;letter-spacing:.2px}
+header.top .sub{color:#9fb3d1;font-size:12px}
+header.top .sp{flex:1}
+.btn-link{background:#facc15;color:#111;font-weight:650;padding:8px 14px;border-radius:8px;text-decoration:none;white-space:nowrap}
+.btn-link:hover{background:#fde047}
+nav.tabs{display:flex;gap:4px;padding:10px 22px 0;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:58px;z-index:19}
+nav.tabs button{border:0;background:none;padding:10px 14px;font-size:14px;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:550}
+nav.tabs button.on{color:var(--pri);border-color:var(--pri)}
+main{padding:16px 22px 40px;max-width:1700px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.bar label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:2px}
+.bar .grp{display:flex;gap:4px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.chip.red.on{background:var(--red);border-color:var(--red)}
+input,select{font:inherit;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;min-width:0}
+input[type=search]{min-width:240px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--mut)}
+.kpi .v{font-size:21px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi .h{font-size:11.5px;color:var(--mut);margin-top:2px}
+.kpi.red{border-color:#fecaca;background:var(--redbg)} .kpi.red .v{color:var(--red)}
+.kpi.grn .v{color:var(--grn)} .kpi.amb{border-color:#fde68a;background:var(--ambbg)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.card h3{margin:0 0 10px;font-size:15px}
+.card .note{font-size:12px;color:var(--mut);margin:6px 0 0}
+.chartbox{position:relative;height:300px}
+.chartbox.tall{height:380px}
+.alert{background:var(--redbg);border:1px solid #fecaca;color:#7f1d1d;border-radius:10px;padding:12px 14px;margin-bottom:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.alert b{color:var(--red)}
+.alert.ok{background:var(--grnbg);border-color:#a7f3d0;color:#065f46}
+.alert.info{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+.flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:14px}
+.flag{border-radius:10px;padding:12px 14px;border:1px solid #fecaca;background:var(--redbg)}
+.flag.ok{border-color:#a7f3d0;background:var(--grnbg)}
+.flag.warn{border-color:#fde68a;background:var(--ambbg)}
+.flag .t{font-weight:650;font-size:13px}.flag .v{font-size:20px;font-weight:700;margin:4px 0;font-variant-numeric:tabular-nums}.flag .d{font-size:12px;color:#475569}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{position:sticky;top:0;background:#f8fafc;text-align:left;font-weight:600;color:#334155;padding:7px 8px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+table.t th.num,table.t td.num{text-align:right}
+table.t td{padding:6px 8px;border-bottom:1px solid #f1f5f9;vertical-align:top;font-variant-numeric:tabular-nums}
+table.t tr:hover td{background:#f8fafc}
+table.t tr.err td{background:#fee2e2}
+table.t tr.err:hover td{background:#fecaca}
+table.t tr.neg td.q{color:var(--red);font-weight:600}
+table.t tr.tot td{font-weight:700;background:#f8fafc;border-top:2px solid var(--line)}
+table.t tr.grp td{font-weight:650;background:#f1f5f9}
+table.t tr.sub td:first-child{padding-left:22px;color:#475569}
+table.t th .ar{color:var(--pri)}
+.tw{overflow:auto;max-height:640px;border:1px solid var(--line);border-radius:8px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px;font-size:12.5px;color:var(--mut);flex-wrap:wrap}
+.pager button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 10px;cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:#eef2ff;color:#3730a3;margin:1px 2px 1px 0;white-space:nowrap}
+.tag.red{background:#fee2e2;color:#991b1b}.tag.amb{background:#fef3c7;color:#92400e}.tag.grn{background:#d1fae5;color:#065f46}.tag.gry{background:#f1f5f9;color:#475569}
+.mut{color:var(--mut)} .neg{color:var(--red)} .pos{color:var(--grn)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hide{display:none!important}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:10px}
+.loading{padding:60px;text-align:center;color:var(--mut)}
+.small{font-size:12px}
+.sec{font-size:16px;font-weight:650;margin:18px 0 10px}
+@media (max-width:700px){.grid{grid-template-columns:1fr}main{padding:10px}nav.tabs{top:0;position:static}header.top{position:static}input[type=search]{min-width:160px}}
+
+
+.chartbox svg{width:100%;height:100%;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:0 0 8px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.props{display:grid;grid-template-columns:220px 1fr;gap:8px 16px;font-size:13.5px}
+.props .k{color:var(--mut)}
+.olist{margin:0;padding-left:20px}
+.olist li{margin:0 0 8px}
+.neg{color:var(--red)}
+
+.demo-link{color:#9fb3d1;font-size:12px;text-decoration:none;white-space:nowrap}
+.demo-link:hover{color:#fff}
+</style>
+</head>
 <body>
-<header><a href="index.html">← Demo home</a><br><small>Seller analytics · Amazon.ae + Amazon.sa</small>
-<h1>Northstar Home · Amazon seller dashboard</h1>
-<p>Fictional UAE home &amp; kitchen brand selling through FBA on two marketplaces. Dec 2025 – Nov 2026, all amounts in AED.</p></header>
-<div class="banner"><b>Fictional demo data.</b> Brand, ASINs, campaigns and every number on this page are invented. Amazon.sa sales are converted to AED at a fixed demo rate of 1 SAR = 0.98 AED. VAT: 5% UAE, 15% KSA.</div>
+<header class="top">
+  <div>
+    <h1>Northstar Home — Amazon: profit AE and SA</h1>
+    <div class="sub" id="meta">Loading data…</div>
+  </div>
+  <span class="sp"></span>
+  <a class="demo-link" href="index.html">← Demo home</a>
+</header>
+<nav class="tabs" id="mkt-tabs">
+  <button type="button" data-mkt="AED" class="on">AE · AED</button>
+  <button type="button" data-mkt="SAR">SA · SAR</button>
+</nav>
 <main>
-<div class="controls">
- <div><label>Marketplace</label><span class="seg" id="fMkt"></span></div>
- <div><label>From</label><select id="fFrom"></select> <label>To</label><select id="fTo"></select></div>
- <div class="seg" id="fPreset"></div>
-</div>
-<div class="cards" id="kpis"></div>
-
-<section><h2>Monthly trend</h2><p class="sub">Net sales (ex VAT, after refunds) by marketplace and net payout. Months outside the selected period are dimmed.</p>
-<div class="leg" id="trendLeg"></div><div id="trend"></div></section>
-
-<section><h2>Fee waterfall: gross sales to net payout</h2><p class="sub">From VAT-inclusive gross sales to what stays after Amazon fees and advertising; COGS then gives contribution profit.</p>
-<div id="wf"></div><div class="chk" id="chk"></div></section>
-
-<div class="pair">
-<section><h2>By marketplace</h2><p class="sub">Selected period; marketplace filter does not apply here.</p><div class="scroll" id="mkt"></div></section>
-<section><h2>Monthly summary</h2><p class="sub">Follows the marketplace filter.</p><div class="scroll" id="mon"></div></section>
-</div>
-
-<section><h2>Top ASINs</h2><p class="sub">Click a column header to sort. Fees = referral + FBA fulfilment + storage.</p><div class="scroll" id="sku"></div></section>
-<section><h2>Advertising campaigns (PPC)</h2><p class="sub">Sponsored Products and Sponsored Brands. ACoS = ad spend / ad sales; TACoS = ad spend / total gross sales.</p><div class="scroll" id="camp"></div></section>
-<section><h2>Inventory and days of cover</h2><p class="sub">FBA snapshot at 30 Nov 2026. Days of cover = on hand / average daily units sold in Nov 2026. Under 21 days: reorder; over 90 days: overstock.</p><div class="scroll" id="inv"></div></section>
-<footer>Northstar Home is a fictitious company. This page is a self-contained static file: no server, no external requests. Part of the <a href="index.html">AI CFO demo</a>, built with Grok agents.</footer>
+  <div class="alert info"><div><b>Fictional demo data.</b> Northstar Home, its SKUs, ASINs, orders, payouts and every number on this page are invented. The page copies the layout and calculations of a real seller profit dashboard: profit before cost of goods, fees actual from payouts or estimated by SKU, advertising taken from payouts. AE (AED) and SA (SAR) are never mixed.</div></div>
+  <div id="ads-alert"></div>
+  <div class="bar" id="period-bar"></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card">
+    <h3>Metrics by period</h3>
+    <div class="tw" id="period-table"></div>
+    <p class="note" id="period-note"></p>
+  </div>
+  <div class="card">
+    <h3>Daily trend</h3>
+    <div class="legend"><span><i style="background:#1d4ed8"></i>Sales</span><span><i style="background:#d97706"></i>Gross profit</span></div>
+    <div class="chartbox tall" id="chart"></div>
+    <p class="note">Orders by purchase date, in the currency of the selected marketplace. Refunds and returned fees are counted on the day of the refund.</p>
+  </div>
+  <h2 class="sec">Products (SKU)</h2>
+  <div id="cogs-alert"></div>
+  <div class="bar" id="sku-bar">
+    <div class="grp" id="sku-period"></div>
+    <label>Sort by
+      <select id="sku-sort">
+        <option value="sales">Sales</option>
+        <option value="gp">Profit</option>
+        <option value="margin">Margin</option>
+        <option value="units">Units</option>
+      </select>
+    </label>
+    <input type="search" id="sku-q" placeholder="Search SKU or ASIN">
+    <label class="row" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" id="sku-all"> Show all SKUs</label>
+  </div>
+  <div class="card">
+    <div class="tw" id="sku-table"></div>
+    <p class="note" id="sku-note"></p>
+  </div>
+  <h2 class="sec">Payouts</h2>
+  <div class="card">
+    <div class="tw" id="pay-table"></div>
+    <p class="note" id="pay-note"></p>
+  </div>
+  <h2 class="sec">How it is calculated</h2>
+  <div class="card">
+    <ol class="olist">
+      <li>Sales = item price plus shipping minus discounts, for orders that have an order total. Cancelled orders are excluded.</li>
+      <li>Amazon fees come from payout events. If an order has no payout yet, its fees are estimated at the average rates of its SKU and marketplace.</li>
+      <li>Refunds and the referral fee returned on them are counted on the refund date. Advertising, service fees and adjustments are counted on the event date and only for closed payout groups.</li>
+      <li>Gross profit = sales minus refunds minus Amazon fees. Cost of goods, advertising and service fees are not included in it.</li>
+      <li>Orders are loaded in full from 01.11.2026. Payout groups are closed through 03.12 (AE) and 27.11 (SA). In production the data is refreshed after a daily export and the page is rebuilt by an agent; this demo is a static snapshot.</li>
+    </ol>
+  </div>
 </main>
+<footer id="foot"></footer>
 <script>
-const D={"months":["Dec 2025","Jan 2026","Feb 2026","Mar 2026","Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026"],"short":["Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],"mkt":[{"id":"AE","name":"Amazon.ae","vat":0.05},{"id":"SA","name":"Amazon.sa","vat":0.15}],"skus":[{"name":"Insulated Steel Bottle 750 ml","asin":"B0NSHM0001","cat":"Kitchen & Dining"},{"name":"Glass Meal-Prep Containers (set of 5)","asin":"B0NSHM0002","cat":"Kitchen & Dining"},{"name":"Bamboo Drawer Organiser","asin":"B0NSHM0003","cat":"Home Storage"},{"name":"Cotton Bath Towel Set (3 pcs)","asin":"B0NSHM0004","cat":"Bath"},{"name":"Aroma Diffuser with LED Light","asin":"B0NSHM0005","cat":"Home Fragrance"},{"name":"Non-Stick Frying Pan 28 cm","asin":"B0NSHM0006","cat":"Kitchen & Dining"},{"name":"Memory Foam Pillow","asin":"B0NSHM0007","cat":"Bedding"},{"name":"Reusable Silicone Food Bags (6 pcs)","asin":"B0NSHM0008","cat":"Kitchen & Dining"},{"name":"LED Desk Lamp, Dimmable","asin":"B0NSHM0009","cat":"Lighting"},{"name":"Ceramic Mug Set (4 pcs)","asin":"B0NSHM0010","cat":"Kitchen & Dining"},{"name":"Foldable Laundry Basket","asin":"B0NSHM0011","cat":"Home Storage"},{"name":"Bedside Table Clock","asin":"B0NSHM0012","cat":"Home Decor"}],"recs":[[0,0,0,495,416,25,44055,2225,1992,39838,5976,3712,1119,12350,3843,15872],[0,0,1,330,289,23,39270,2737,1740,34793,5219,3795,1336,11482,3543,13243],[0,0,2,296,266,19,20424,1311,910,18203,2730,1924,757,5461,1682,6103],[0,0,3,250,216,11,37250,1639,1696,33915,5087,3125,1005,11870,3145,11948],[0,0,4,232,208,29,29928,3741,1247,24940,3741,1972,652,8978,3176,11163],[0,0,5,227,203,14,22473,1386,1004,20083,3012,2156,761,6828,1729,6680],[0,0,6,177,153,13,24603,1807,1086,21710,3256,2390,813,6947,1782,7210],[0,0,7,298,259,10,13410,450,617,12343,987,1639,392,3456,569,2419],[0,0,8,145,122,21,15805,2289,644,12872,1931,1160,415,4892,1028,4017],[0,0,9,119,101,11,9401,869,406,8126,1219,1071,360,2438,369,1174],[0,0,10,107,95,6,6313,354,284,5675,851,910,347,1646,194,661],[0,1,0,259,219,13,23569,1183,2920,19466,2920,2176,599,6034,2215,8316],[0,1,1,134,117,8,15946,952,1956,13038,1956,1726,552,4303,1686,5758],[0,1,2,120,107,6,8520,426,1056,7038,1056,874,288,2111,606,2164],[0,1,3,142,122,7,21158,1043,2624,17491,2624,1988,538,6122,1808,6720],[0,1,4,127,107,12,17018,1608,2010,13400,2010,1209,304,4824,1869,6272],[0,1,5,71,64,4,7029,396,865,5768,865,755,216,1961,670,2305],[0,1,6,124,110,10,17608,1420,2111,14077,2112,1875,567,4504,1603,5786],[0,1,7,129,109,6,5805,270,722,4813,385,795,177,1348,290,1083],[0,1,8,50,44,7,5600,784,628,4188,628,448,151,1591,295,1230],[0,1,11,26,23,2,1690,130,203,1357,204,146,40,448,45,138],[1,0,0,602,512,33,53578,2937,2411,48230,7234,4515,665,14951,4549,17180],[1,0,1,380,335,27,45220,3213,2000,40007,6001,4370,779,13202,3810,13355],[1,0,2,312,262,15,21528,1035,976,19517,2928,2028,354,5855,1253,5188],[1,0,3,289,254,13,43061,1937,1958,39166,5875,3612,551,13708,3884,13531],[1,0,4,252,217,28,32508,3612,1376,27520,4128,2142,308,9907,2724,10945],[1,0,5,267,239,13,26433,1287,1197,23949,3592,2536,445,8143,2016,8928],[1,0,6,214,189,12,29746,1668,1337,26741,4011,2889,517,8557,2220,8430],[1,0,7,364,322,11,16380,495,756,15129,1210,2002,254,4236,849,3202],[1,0,8,161,143,20,17549,2180,732,14637,2196,1288,242,5562,1096,4331],[1,0,9,142,126,14,11218,1106,482,9630,1444,1278,231,2889,428,1512],[1,0,10,130,110,6,7670,354,348,6968,1045,1105,241,2021,229,740],[1,1,0,300,257,15,27300,1365,3383,22552,3383,2520,305,6991,2765,9533],[1,1,1,150,127,10,17850,1190,2173,14487,2173,1932,295,4781,1725,5782],[1,1,2,144,122,6,10224,426,1278,8520,1278,1048,156,2556,708,2488],[1,1,3,168,150,7,25032,1043,3129,20860,3129,2352,356,7301,2130,7893],[1,1,4,156,133,16,20904,2144,2447,16313,2447,1485,216,5873,2212,7855],[1,1,5,81,71,5,8019,495,981,6543,981,862,141,2224,516,2148],[1,1,6,140,125,10,19880,1420,2408,16052,2408,2117,318,5137,2002,6594],[1,1,7,141,120,5,6345,225,798,5322,426,869,93,1490,335,1088],[1,1,8,63,56,8,7056,896,803,5357,804,564,83,2035,558,1845],[1,1,9,51,43,5,4029,395,474,3160,474,514,80,948,203,530],[1,1,11,30,27,2,1950,130,237,1583,237,168,25,522,50,157],[2,0,0,825,697,41,73425,3649,3323,66453,9968,6188,930,20601,6881,27735],[2,0,1,541,458,33,64379,3927,2879,57573,8636,6222,1088,18999,6154,21499],[2,0,2,437,381,18,30153,1242,1377,27534,4130,2840,570,8260,1818,7944],[2,0,3,373,331,13,55577,1937,2554,51086,7663,4662,758,17880,4897,19156],[2,0,4,335,292,35,43215,4515,1843,36857,5529,2848,443,13269,3870,15832],[2,0,5,317,283,21,31383,2079,1395,27909,4186,3012,490,9489,2655,10567],[2,0,6,290,248,20,40310,2780,1787,35743,5361,3915,670,11438,3649,13824],[2,0,7,424,380,15,19080,675,876,17529,1402,2332,277,4908,812,3337],[2,0,8,203,182,20,22127,2180,950,18997,2850,1624,281,7219,1450,6067],[2,0,9,196,175,15,15484,1185,681,13618,2043,1764,313,4085,497,1821],[2,0,10,161,136,7,9499,413,433,8653,1298,1368,274,2509,278,943],[2,0,11,77,66,5,5005,325,223,4457,669,385,56,1471,136,388],[2,1,0,398,353,16,36218,1456,4534,30228,4534,3343,465,9371,3302,11913],[2,1,1,213,185,12,25347,1428,3120,20799,3120,2743,374,6864,2080,7719],[2,1,2,197,171,9,13987,639,1741,11607,1741,1434,235,3482,945,3216],[2,1,3,221,196,9,32929,1341,4120,27468,4120,3094,474,9614,2870,10286],[2,1,4,207,183,23,27738,3082,3216,21440,3216,1971,274,7718,2713,10422],[2,1,5,106,91,6,10494,594,1291,8609,1291,1128,184,2927,764,3008],[2,1,6,185,166,12,26270,1704,3204,21362,3204,2797,415,6836,1967,7136],[2,1,7,215,184,8,9675,360,1215,8100,648,1324,153,2268,467,1682],[2,1,8,79,69,9,8848,1008,1023,6817,1023,708,112,2591,503,2091],[2,1,9,77,68,5,6083,395,742,4946,742,776,105,1484,259,807],[2,1,11,37,31,3,2405,195,288,1922,288,207,32,634,52,149],[3,0,0,1361,1145,53,121129,4717,5543,110869,16630,10208,1478,34369,10175,38282],[3,0,1,874,785,46,104006,5474,4692,93840,14076,10051,1630,30967,9170,34101],[3,0,2,701,624,43,48369,2967,2162,43240,6486,4556,835,12972,2930,11519],[3,0,3,632,537,30,94168,4470,4271,85427,12814,7900,1309,29899,8491,32201],[3,0,4,570,501,45,73530,5805,3225,64500,9675,4845,783,23220,7433,29091],[3,0,5,549,471,28,54351,2772,2456,49123,7368,5216,849,16702,3859,15707],[3,0,6,495,438,29,68805,4031,3084,61690,9254,6682,1161,19741,5966,21062],[3,0,7,726,626,26,32670,1170,1500,30000,2400,3993,521,8400,1620,5844],[3,0,8,371,328,46,40439,5014,1687,33738,5061,2968,505,12820,2408,10272],[3,0,9,333,282,22,26307,1738,1170,23399,3510,2997,487,7020,1163,3295],[3,0,10,284,243,15,16756,885,756,15115,2267,2414,499,4383,482,1389],[3,0,11,140,120,10,9100,650,402,8048,1207,700,101,2656,229,652],[3,1,0,703,592,33,63973,3003,7953,53017,7953,5905,780,16435,6070,20768],[3,1,1,369,332,21,43911,2499,5402,36010,5402,4753,706,11883,4082,15650],[3,1,2,340,299,15,24140,1065,3010,20065,3010,2475,403,6020,2130,7207],[3,1,3,425,380,18,63325,2682,7910,52733,7910,5950,935,18457,5640,21738],[3,1,4,359,307,32,48106,4288,5715,38103,5715,3418,451,13717,4011,16954],[3,1,5,201,180,11,19899,1089,2453,16357,2454,2139,324,5561,1532,5687],[3,1,6,349,304,29,49558,4118,5927,39513,5927,5277,777,12644,4312,14440],[3,1,7,360,322,14,16200,630,2031,13539,1083,2218,247,3791,800,2601],[3,1,8,136,118,14,15232,1568,1782,11882,1782,1219,201,4515,961,3697],[3,1,9,126,111,12,9954,948,1175,7831,1175,1270,201,2349,391,1153],[3,1,11,66,59,5,4290,325,517,3448,517,370,50,1138,77,262],[4,0,0,1231,1051,53,109559,4717,4992,99850,14978,9232,1245,30953,10458,36885],[4,0,1,767,675,54,91273,6426,4040,80807,12121,8820,1393,26666,8726,31268],[4,0,2,582,517,35,40158,2415,1797,35946,5392,3783,633,10784,3029,10802],[4,0,3,569,499,23,84781,3427,3874,77480,11622,7112,1303,27118,6830,25772],[4,0,4,545,474,46,70305,5934,3065,61306,9196,4632,736,22070,7322,25929],[4,0,5,458,405,25,45342,2475,2041,40826,6124,4351,715,13881,3434,13207],[4,0,6,423,365,26,58797,3614,2628,52555,7883,5710,1101,16818,5453,19084],[4,0,7,642,575,18,28890,810,1337,26743,2139,3531,458,7488,1383,5198],[4,0,8,291,251,40,31719,4360,1303,26056,3908,2328,430,9901,1911,9000],[4,0,9,288,243,22,22752,1738,1001,20013,3002,2592,473,6004,903,2961],[4,0,10,244,205,12,14396,708,652,13036,1955,2074,431,3780,377,1310],[4,0,11,165,141,12,10725,780,474,9471,1421,825,129,3126,187,657],[4,1,0,600,521,27,54600,2457,6801,45342,6801,5040,685,14056,4232,15879],[4,1,1,304,273,18,36176,2142,4439,29595,4439,3916,588,9766,3695,13082],[4,1,2,297,254,18,21087,1278,2584,17225,2584,2162,358,5168,1801,5807],[4,1,3,343,301,15,51107,2235,6375,42497,6375,4802,769,14874,4566,15741],[4,1,4,301,268,30,40334,4020,4737,31577,4737,2866,387,11368,4375,15633],[4,1,5,185,165,12,18315,1188,2234,14893,2234,1968,269,5064,1151,4775],[4,1,6,317,268,20,45014,2840,5501,36673,5501,4793,759,11735,3721,14791],[4,1,7,303,269,11,13635,495,1714,11426,914,1866,228,3199,680,2489],[4,1,8,138,123,14,15456,1568,1811,12077,1812,1236,184,4589,831,3323],[4,1,9,142,126,11,11218,869,1350,8999,1350,1431,196,2700,536,1604],[4,1,10,67,57,3,4020,180,501,3339,501,638,106,968,108,314],[4,1,11,65,55,3,4225,195,526,3504,526,364,50,1156,90,265],[5,0,0,1149,1016,61,102261,5429,4611,92221,13833,8618,1271,28588,8609,31843],[5,0,1,679,597,34,80801,4046,3655,73100,10965,7808,1293,24123,7103,28568],[5,0,2,557,477,28,38433,1932,1738,34763,5214,3620,645,10429,2659,10799],[5,0,3,501,435,18,74649,2682,3427,68540,10281,6262,996,23989,7084,24817],[5,0,4,464,400,52,59856,6708,2531,50617,7593,3944,626,18222,5418,21971],[5,0,5,428,367,29,42372,2871,1881,37620,5643,4066,647,12791,3024,12048],[5,0,6,386,327,27,53654,3753,2376,47525,7129,5211,924,15208,4851,18407],[5,0,7,583,501,20,26235,900,1206,24129,1930,3206,383,6756,1269,4678],[5,0,8,276,242,26,30084,2834,1298,25952,3893,2208,352,9862,2138,7989],[5,0,9,269,235,22,21251,1738,929,18584,2788,2421,388,5575,699,2548],[5,0,10,234,210,9,13806,531,632,12643,1896,1989,424,3666,366,1414],[5,0,11,182,157,15,11830,975,517,10338,1551,910,155,3412,247,829],[5,1,0,608,539,24,55328,2184,6932,46212,6932,5107,612,14326,4918,18652],[5,1,1,298,259,21,35462,2499,4300,28663,4299,3838,615,9459,3204,11785],[5,1,2,286,243,13,20306,923,2528,16855,2528,2082,323,5056,1560,5727],[5,1,3,365,322,13,54385,1937,6841,45607,6841,5110,780,15962,4132,15284],[5,1,4,290,258,31,38860,4154,4527,30179,4527,2761,390,10864,3801,13744],[5,1,5,175,157,9,17325,891,2144,14290,2144,1862,256,4859,1769,5804],[5,1,6,305,271,19,43310,2698,5297,35315,5297,4612,666,11301,3720,12750],[5,1,7,296,262,13,13320,585,1661,11074,886,1823,187,3101,663,2409],[5,1,8,118,103,14,13216,1568,1519,10129,1519,1057,156,3849,857,3099],[5,1,9,134,119,9,10586,711,1288,8587,1288,1351,193,2576,460,1201],[5,1,10,86,73,4,5160,240,642,4278,642,819,149,1241,182,539],[5,1,11,61,53,3,3965,195,492,3278,492,342,51,1082,93,319],[6,0,0,1045,919,42,93005,3738,4251,85016,12752,7838,1189,26355,8582,28425],[6,0,1,606,532,43,72114,5117,3190,63807,9571,6969,1156,21056,6249,23056],[6,0,2,542,478,26,37398,1794,1695,33909,5086,3523,712,10173,2280,10141],[6,0,3,490,424,22,73010,3278,3321,66411,9962,6125,1051,23244,4901,19712],[6,0,4,417,357,38,53793,4902,2328,46563,6984,3544,518,16763,4361,18634],[6,0,5,396,356,17,39204,1683,1787,35734,5360,3762,608,12150,2774,11441],[6,0,6,349,306,27,48511,3753,2131,42627,6394,4712,847,13641,3806,15144],[6,0,7,517,439,21,23265,945,1063,21257,1701,2844,371,5952,1104,4587],[6,0,8,257,231,33,28013,3597,1163,23253,3488,2056,358,8836,1769,6715],[6,0,9,231,205,20,18249,1580,794,15875,2381,2079,359,4763,731,2106],[6,0,10,201,169,11,11859,649,534,10676,1601,1708,340,3096,249,969],[6,0,11,171,149,13,11115,845,489,9781,1467,855,142,3228,271,923],[6,1,0,545,485,20,49595,1820,6232,41543,6231,4578,567,12878,5009,17505],[6,1,1,275,238,20,32725,2380,3958,26387,3958,3542,494,8708,2442,9532],[6,1,2,274,239,13,19454,923,2417,16114,2417,1995,330,4834,1497,4937],[6,1,3,316,275,11,47084,1639,5928,39517,5928,4424,729,13831,3550,12206],[6,1,4,275,246,27,36850,3618,4335,28897,4335,2618,362,10403,2998,11395],[6,1,5,155,137,10,15345,990,1872,12483,1872,1649,236,4244,1293,4348],[6,1,6,261,223,19,37062,2698,4482,29882,4482,3946,661,9562,3894,13198],[6,1,7,270,228,11,12150,495,1520,10135,811,1663,173,2838,643,2377],[6,1,8,116,102,13,12992,1456,1505,10031,1505,1039,166,3812,790,3099],[6,1,9,140,118,13,11060,1027,1309,8724,1309,1411,217,2617,498,1469],[6,1,10,114,102,5,6840,300,853,5687,853,1085,201,1649,210,611],[6,1,11,55,49,4,3575,260,432,2883,432,308,42,951,87,253],[7,0,0,1425,1205,65,126825,5785,5764,115276,17291,10688,1588,35736,12886,43546],[7,0,1,825,713,43,98175,5117,4431,88627,13294,9488,1632,29247,7212,27799],[7,0,2,662,562,37,45678,2553,2054,41071,6161,4303,801,12321,3167,13591],[7,0,3,603,522,20,89847,2980,4137,82730,12410,7538,1303,28956,7787,27180],[7,0,4,575,508,65,74175,8385,3133,62657,9399,4888,683,22557,6620,26070],[7,0,5,548,462,25,54252,2475,2466,49311,7397,5206,869,16766,4465,15664],[7,0,6,445,383,32,61855,4448,2734,54673,8201,6008,1044,17495,6398,21409],[7,0,7,697,598,28,31365,1260,1434,28671,2294,3834,503,8028,1588,6356],[7,0,8,369,315,50,40221,5450,1656,33115,4967,2952,523,12584,2356,9591],[7,0,9,317,277,22,25043,1738,1110,22195,3329,2853,431,6659,1252,3802],[7,0,10,261,228,13,15399,767,697,13935,2090,2218,456,4041,356,1217],[7,0,11,227,201,12,14755,780,665,13310,1996,1135,184,4392,334,1158],[7,1,0,849,713,31,77259,2821,9709,64729,9709,7132,980,20066,6515,24964],[7,1,1,420,371,23,49980,2737,6162,41081,6162,5410,732,13557,4821,17959],[7,1,2,383,323,24,27193,1704,3325,22164,3325,2788,417,6649,2514,8285],[7,1,3,480,422,19,71520,2831,8959,59730,8960,6720,1006,20905,6130,22990],[7,1,4,391,332,39,52394,5226,6152,41016,6152,3722,517,14766,5354,17987],[7,1,5,207,182,11,20493,1089,2531,16873,2531,2202,299,5737,1629,6041],[7,1,6,395,350,23,56090,3266,6890,45934,6890,5972,887,14699,4275,15784],[7,1,7,390,339,16,17550,720,2195,14635,1171,2402,261,4098,844,3036],[7,1,8,169,147,16,18928,1792,2235,14901,2235,1514,234,5662,1299,4575],[7,1,9,201,175,15,15879,1185,1917,12777,1917,2026,302,3833,891,2491],[7,1,10,176,153,7,10560,420,1323,8817,1323,1676,276,2557,355,1023],[7,1,11,75,63,6,4875,390,585,3900,585,420,56,1287,104,334],[8,0,0,1091,966,46,97099,4094,4429,88576,13286,8182,1225,27459,7200,28991],[8,0,1,729,644,40,86751,4760,3904,78087,11713,8384,1391,25769,6021,23804],[8,0,2,538,469,31,37122,2139,1666,33317,4998,3497,693,9995,2449,10231],[8,0,3,533,449,22,79417,3278,3626,72513,10877,6662,1113,25380,5973,22373],[8,0,4,499,422,51,64371,6579,2752,55040,8256,4242,595,19814,5343,21450],[8,0,5,476,420,31,47124,3069,2098,41957,6294,4522,827,14265,3208,12203],[8,0,6,394,335,24,54766,3336,2449,48981,7347,5319,880,15674,4542,16990],[8,0,7,574,516,23,25830,1035,1181,23614,1889,3157,421,6612,1228,4976],[8,0,8,273,238,37,29757,4033,1225,24499,3675,2184,363,9310,1944,7797],[8,0,9,266,224,21,21014,1659,922,18433,2765,2394,409,5530,839,2532],[8,0,10,231,201,9,13629,531,624,12474,1871,1964,398,3618,349,1159],[8,0,11,204,179,11,13260,715,597,11948,1792,1020,166,3943,299,889],[8,1,0,691,598,38,62881,3458,7751,51672,7751,5804,829,16018,5616,20867],[8,1,1,342,303,20,40698,2380,4998,33320,4998,4405,671,10996,4006,14719],[8,1,2,329,286,14,23359,994,2917,19448,2917,2395,415,5834,1942,7179],[8,1,3,386,335,14,57514,2086,7230,48198,7230,5404,841,16869,4177,15719],[8,1,4,333,289,34,44622,4556,5226,34840,5226,3170,429,12542,4883,17898],[8,1,5,193,172,11,19107,1089,2350,15668,2350,2054,325,5327,1779,5685],[8,1,6,299,261,18,42458,2556,5205,34697,5205,4521,740,11103,3942,13392],[8,1,7,315,272,10,14175,450,1790,11935,955,1940,238,3342,732,2374],[8,1,8,134,113,13,15008,1456,1768,11784,1768,1201,191,4478,1105,4157],[8,1,9,163,144,16,12877,1264,1515,10098,1515,1643,226,3029,558,1610],[8,1,10,147,132,8,8820,480,1088,7252,1088,1399,235,2103,278,754],[8,1,11,62,55,4,4030,260,492,3278,492,347,47,1082,97,329],[9,0,0,1167,1012,60,103863,5340,4692,93831,14075,8752,1173,29088,8793,34594],[9,0,1,692,622,44,82348,5236,3672,73440,11016,7958,1241,24235,6701,27050],[9,0,2,634,550,29,43746,2001,1988,39757,5964,4121,775,11927,3303,13174],[9,0,3,568,483,22,84632,3278,3874,77480,11622,7100,1079,27118,6169,25714],[9,0,4,472,424,54,60888,6966,2568,51354,7703,4012,673,18488,5574,20033],[9,0,5,452,396,22,44748,2178,2027,40543,6081,4294,706,13785,3397,13090],[9,0,6,389,331,26,54071,3614,2403,48054,7208,5252,856,15377,4429,18779],[9,0,7,660,578,23,29700,1035,1365,27300,2184,3630,421,7644,1331,5140],[9,0,8,288,254,33,31392,3597,1324,26471,3971,2304,413,10059,1946,8327],[9,0,9,285,246,25,22515,1975,978,19562,2934,2565,432,5869,749,2629],[9,0,10,222,196,11,13098,649,593,11856,1778,1887,357,3438,407,1375],[9,0,11,206,183,11,13390,715,604,12071,1811,1030,151,3984,351,1029],[9,1,0,706,634,37,64246,3367,7941,52938,7941,5930,701,16411,6454,23588],[9,1,1,366,328,25,43554,2975,5293,35286,5293,4714,714,11644,3489,14120],[9,1,2,343,308,14,24353,994,3047,20312,3047,2497,388,6094,1804,6553],[9,1,3,430,378,21,64070,3129,7949,52992,7949,6020,893,18547,5048,19677],[9,1,4,337,293,32,45158,4288,5331,35539,5331,3208,475,12794,4232,17325],[9,1,5,196,173,13,19404,1287,2363,15754,2363,2085,307,5356,1398,5665],[9,1,6,349,305,28,49558,3976,5945,39637,5946,5277,889,12684,4222,14881],[9,1,7,351,311,13,15795,585,1984,13226,1058,2162,263,3703,749,2814],[9,1,8,154,130,18,17248,2016,1987,13245,1987,1380,225,5033,1051,4235],[9,1,9,178,152,17,14062,1343,1659,11060,1659,1794,271,3318,652,1811],[9,1,10,154,135,6,9240,360,1158,7722,1158,1466,271,2239,262,707],[9,1,11,74,64,6,4810,390,577,3843,576,414,62,1268,144,402],[10,0,0,1310,1116,58,116590,5162,5306,106122,15918,9825,2659,32898,10068,37014],[10,0,1,861,732,63,102459,7497,4522,90440,13566,9902,3485,29845,8913,33376],[10,0,2,697,612,42,48093,2898,2152,43043,6456,4530,1773,12913,3156,13708],[10,0,3,622,540,29,92678,4321,4207,84150,12622,7775,2847,29452,7109,28435],[10,0,4,591,515,45,76239,5805,3354,67080,10062,5024,1638,24149,7499,25922],[10,0,5,551,468,37,54549,3663,2423,48463,7269,5234,1628,16477,4089,17237],[10,0,6,464,399,40,64496,5560,2806,56130,8420,6264,2012,17961,5117,21228],[10,0,7,726,624,22,32670,990,1509,30171,2414,3993,1062,8448,1620,5944],[10,0,8,336,284,42,36624,4578,1526,30520,4578,2688,997,11598,2487,10137],[10,0,9,311,262,27,24569,2133,1068,21368,3205,2799,955,6410,1327,3839],[10,0,10,262,226,14,15458,826,697,13935,2090,2227,852,4041,445,1569],[10,0,11,226,200,14,14690,910,656,13124,1969,1130,379,4331,316,1015],[10,1,0,811,697,40,73801,3640,9151,61010,9152,6812,1783,18913,7251,24336],[10,1,1,458,399,28,54502,3332,6674,44496,6674,5899,1724,14684,6030,19380],[10,1,2,417,362,19,29607,1349,3686,24572,3686,3036,955,7372,1978,6836],[10,1,3,488,432,17,72712,2533,9154,61025,9154,6832,1863,21359,5302,21851],[10,1,4,426,366,43,57084,5762,6694,44628,6694,4056,1099,16066,5429,17956],[10,1,5,227,199,14,22473,1386,2750,18337,2751,2415,669,6234,1711,6893],[10,1,6,400,353,30,56800,4260,6853,45687,6853,6048,2069,14620,4758,16673],[10,1,7,419,377,13,18855,585,2383,15887,1271,2581,563,4448,1098,3879],[10,1,8,180,153,17,20160,1904,2381,15875,2381,1613,541,6032,1505,5104],[10,1,9,205,175,16,16195,1264,1948,12983,1947,2066,636,3895,728,2088],[10,1,10,201,180,11,12060,660,1487,9913,1487,1914,707,2875,384,1248],[10,1,11,80,71,5,5200,325,636,4239,636,448,130,1399,106,363],[11,0,0,2126,1896,133,189214,11837,8447,168930,25340,15945,4761,52368,20549,70699],[11,0,1,1305,1156,84,155295,9996,6919,138380,20757,15008,5151,45665,13434,45536],[11,0,2,1077,945,56,74313,3864,3355,67094,10064,7000,2591,20128,4652,18895],[11,0,3,1022,889,51,152278,7599,6889,137790,20668,12775,4529,48226,14570,49889],[11,0,4,964,831,121,124356,15609,5178,103569,15535,8194,2526,37285,13927,48051],[11,0,5,897,790,51,88803,5049,3988,79766,11965,8522,2742,27120,6557,22767],[11,0,6,750,645,67,104250,9313,4521,90416,13562,10125,3813,28933,10181,35155],[11,0,7,1079,946,51,48555,2295,2203,44057,3525,5934,1582,12336,2239,8857],[11,0,8,581,519,71,63329,7739,2647,52943,7941,4648,1601,20118,4891,16886],[11,0,9,487,438,56,38473,4424,1621,32428,4864,4383,1320,9728,1986,5840],[11,0,10,428,381,25,25252,1475,1132,22645,3397,3638,1600,6567,789,2582],[11,0,11,359,316,27,23335,1755,1028,20552,3083,1795,520,6782,448,1412],[11,1,0,1254,1107,64,114114,5824,14125,94165,14125,10534,2641,29191,9737,33767],[11,1,1,665,559,50,79135,5950,9546,63639,9546,8565,2609,21001,7914,23663],[11,1,2,588,501,35,41748,2485,5121,34142,5121,4281,1484,10243,3022,10819],[11,1,3,799,682,34,119051,5066,14868,99117,14868,11186,3575,34691,10991,34436],[11,1,4,675,591,83,90450,11122,10347,68981,10347,6426,1906,24833,9649,30778],[11,1,5,343,305,22,33957,2178,4145,27634,4145,3650,1190,9396,3615,10835],[11,1,6,669,584,51,94998,7242,11446,76310,11446,10115,3278,24419,9337,30289],[11,1,7,633,542,27,28485,1215,3557,23713,1897,3899,809,6640,1634,5754],[11,1,8,284,254,34,31808,3808,3652,24348,3652,2545,795,9252,2312,7808],[11,1,9,308,275,28,24332,2212,2885,19235,2885,3105,863,5770,1499,3455],[11,1,10,326,289,16,19560,960,2426,16174,2426,3104,1093,4690,608,1612],[11,1,11,133,117,10,8645,650,1043,6952,1043,745,197,2294,244,694]],"camps":[{"id":1,"name":"SP Auto \u00b7 Insulated Steel Bottle 750 ml","t":"SP Auto","k":0,"s":0},{"id":2,"name":"SP Manual Exact \u00b7 Insulated Steel Bottle 750 ml","t":"SP Manual Exact","k":0,"s":0},{"id":3,"name":"SB Video \u00b7 Insulated Steel Bottle 750 ml","t":"SB Video","k":0,"s":0},{"id":4,"name":"SP Auto \u00b7 Glass Meal-Prep Containers","t":"SP Auto","k":0,"s":1},{"id":5,"name":"SP Manual Exact \u00b7 Glass Meal-Prep Containers","t":"SP Manual Exact","k":0,"s":1},{"id":6,"name":"SB Video \u00b7 Glass Meal-Prep Containers","t":"SB Video","k":0,"s":1},{"id":7,"name":"SP Auto \u00b7 Bamboo Drawer Organiser","t":"SP Auto","k":0,"s":2},{"id":8,"name":"SP Manual Exact \u00b7 Bamboo Drawer Organiser","t":"SP Manual Exact","k":0,"s":2},{"id":9,"name":"SP Auto \u00b7 Cotton Bath Towel Set","t":"SP Auto","k":0,"s":3},{"id":10,"name":"SP Manual Exact \u00b7 Cotton Bath Towel Set","t":"SP Manual Exact","k":0,"s":3},{"id":11,"name":"SB Video \u00b7 Cotton Bath Towel Set","t":"SB Video","k":0,"s":3},{"id":12,"name":"SP Auto \u00b7 Aroma Diffuser with LED Light","t":"SP Auto","k":0,"s":4},{"id":13,"name":"SP Manual Exact \u00b7 Aroma Diffuser with LED Light","t":"SP Manual Exact","k":0,"s":4},{"id":14,"name":"SB Video \u00b7 Aroma Diffuser with LED Light","t":"SB Video","k":0,"s":4},{"id":15,"name":"SP Auto \u00b7 Non-Stick Frying Pan 28 cm","t":"SP Auto","k":0,"s":5},{"id":16,"name":"SP Manual Exact \u00b7 Non-Stick Frying Pan 28 cm","t":"SP Manual Exact","k":0,"s":5},{"id":17,"name":"SP Auto \u00b7 Memory Foam Pillow","t":"SP Auto","k":0,"s":6},{"id":18,"name":"SP Manual Exact \u00b7 Memory Foam Pillow","t":"SP Manual Exact","k":0,"s":6},{"id":19,"name":"SB Video \u00b7 Memory Foam Pillow","t":"SB Video","k":0,"s":6},{"id":20,"name":"SP Auto \u00b7 Reusable Silicone Food Bags","t":"SP Auto","k":0,"s":7},{"id":21,"name":"SP Manual Exact \u00b7 Reusable Silicone Food Bags","t":"SP Manual Exact","k":0,"s":7},{"id":22,"name":"SP Auto \u00b7 LED Desk Lamp","t":"SP Auto","k":0,"s":8},{"id":23,"name":"SP Manual Exact \u00b7 LED Desk Lamp","t":"SP Manual Exact","k":0,"s":8},{"id":24,"name":"SP Auto \u00b7 Ceramic Mug Set","t":"SP Auto","k":0,"s":9},{"id":25,"name":"SP Auto \u00b7 Foldable Laundry Basket","t":"SP Auto","k":0,"s":10},{"id":26,"name":"SP Auto \u00b7 Bedside Table Clock","t":"SP Auto","k":0,"s":11},{"id":27,"name":"SP Auto \u00b7 Insulated Steel Bottle 750 ml","t":"SP Auto","k":1,"s":0},{"id":28,"name":"SP Manual Exact \u00b7 Insulated Steel Bottle 750 ml","t":"SP Manual Exact","k":1,"s":0},{"id":29,"name":"SP Auto \u00b7 Glass Meal-Prep Containers","t":"SP Auto","k":1,"s":1},{"id":30,"name":"SP Manual Exact \u00b7 Glass Meal-Prep Containers","t":"SP Manual Exact","k":1,"s":1},{"id":31,"name":"SP Auto \u00b7 Bamboo Drawer Organiser","t":"SP Auto","k":1,"s":2},{"id":32,"name":"SP Manual Exact \u00b7 Bamboo Drawer Organiser","t":"SP Manual Exact","k":1,"s":2},{"id":33,"name":"SP Auto \u00b7 Cotton Bath Towel Set","t":"SP Auto","k":1,"s":3},{"id":34,"name":"SP Manual Exact \u00b7 Cotton Bath Towel Set","t":"SP Manual Exact","k":1,"s":3},{"id":35,"name":"SP Auto \u00b7 Aroma Diffuser with LED Light","t":"SP Auto","k":1,"s":4},{"id":36,"name":"SP Manual Exact \u00b7 Aroma Diffuser with LED Light","t":"SP Manual Exact","k":1,"s":4},{"id":37,"name":"SP Auto \u00b7 Non-Stick Frying Pan 28 cm","t":"SP Auto","k":1,"s":5},{"id":38,"name":"SP Manual Exact \u00b7 Non-Stick Frying Pan 28 cm","t":"SP Manual Exact","k":1,"s":5},{"id":39,"name":"SP Auto \u00b7 Memory Foam Pillow","t":"SP Auto","k":1,"s":6},{"id":40,"name":"SP Manual Exact \u00b7 Memory Foam Pillow","t":"SP Manual Exact","k":1,"s":6},{"id":41,"name":"SP Auto \u00b7 Reusable Silicone Food Bags","t":"SP Auto","k":1,"s":7},{"id":42,"name":"SP Manual Exact \u00b7 Reusable Silicone Food Bags","t":"SP Manual Exact","k":1,"s":7},{"id":43,"name":"SP Auto \u00b7 LED Desk Lamp","t":"SP Auto","k":1,"s":8},{"id":44,"name":"SP Manual Exact \u00b7 LED Desk Lamp","t":"SP Manual Exact","k":1,"s":8},{"id":45,"name":"SP Auto \u00b7 Ceramic Mug Set","t":"SP Auto","k":1,"s":9},{"id":46,"name":"SP Auto \u00b7 Foldable Laundry Basket","t":"SP Auto","k":1,"s":10},{"id":47,"name":"SP Auto \u00b7 Bedside Table Clock","t":"SP Auto","k":1,"s":11}],"cm":[[1,0,1954,7589,75,719,317443],[1,1,2323,6884,68,593,191996],[1,2,3571,12291,122,1000,309976],[1,3,4625,15712,156,1798,515500],[1,4,5574,17006,169,1303,316344],[1,5,4240,14074,140,1149,404984],[1,6,4204,12105,120,974,288648],[1,7,7462,22083,220,2172,812363],[1,8,3535,13145,131,983,243204],[1,9,4525,16317,162,1705,421343],[1,10,5537,15932,158,1253,388319],[1,11,11127,32419,322,3328,1012949],[2,0,1217,6304,63,537,203885],[2,1,1274,7796,78,720,256531],[2,2,1977,11631,116,874,287499],[2,3,3117,15872,158,1711,737006],[2,4,3010,14728,146,1666,676481],[2,5,2939,13108,130,1477,477409],[2,6,2193,10958,109,870,350410],[2,7,2871,14845,148,1166,413456],[2,8,2074,11344,113,849,331911],[2,9,2539,12943,129,1456,542900],[2,10,2462,14630,145,1653,406259],[2,11,6233,29258,291,2351,730318],[3,0,672,1979,20,165,28510],[3,1,952,2500,25,188,41785],[3,2,1333,3813,38,281,74475],[3,3,2433,6698,67,517,90636],[3,4,1874,5151,51,559,100657],[3,5,1430,4661,46,450,101942],[3,6,2185,5362,53,453,89217],[3,7,2553,6618,66,627,135285],[3,8,1591,4502,45,483,95567],[3,9,1729,5334,53,541,131963],[3,10,2069,6452,64,458,110868],[3,11,3189,9022,90,1054,183268],[4,0,1575,5680,42,358,95462],[4,1,1851,5874,44,382,99749],[4,2,3434,10520,78,910,283615],[4,3,4093,12658,94,856,245734],[4,4,4405,12878,96,963,410673],[4,5,3215,12133,90,740,210205],[4,6,3082,9852,73,661,255847],[4,7,3859,12985,97,914,356481],[4,8,2894,10676,79,830,325296],[4,9,3971,13635,101,975,278385],[4,10,3817,14235,106,823,294173],[4,11,6300,19965,148,1424,392714],[5,0,1236,5519,41,449,136773],[5,1,934,4997,37,343,154712],[5,2,1318,7524,56,550,235502],[5,3,3232,15631,116,1092,297851],[5,4,2513,13291,99,910,393991],[5,5,2192,11857,88,646,202282],[5,6,2064,10175,76,626,216277],[5,7,2011,10658,79,682,207637],[5,8,1932,9592,71,573,198880],[5,9,1698,10047,75,599,260155],[5,10,3011,13934,104,849,248915],[5,11,4118,17845,133,1178,287405],[6,0,732,2044,15,139,25342],[6,1,1025,2484,18,134,24516],[6,2,1402,3455,26,198,40435],[6,3,1845,5812,43,381,91175],[6,4,1808,5099,38,314,58224],[6,5,1696,4578,34,320,64315],[6,6,1103,3029,23,195,53086],[6,7,1342,4156,31,279,53326],[6,8,1195,3536,26,189,34069],[6,9,1032,3368,25,183,39784],[6,10,2085,5207,39,316,78669],[6,11,3016,7726,57,424,80074],[7,0,1136,3405,44,317,84373],[7,1,820,2696,35,285,75836],[7,2,1113,3729,48,533,195378],[7,3,1724,5981,77,778,195613],[7,4,1804,5248,67,641,242145],[7,5,1870,6329,81,902,280809],[7,6,1385,4935,63,633,220263],[7,7,2053,7239,93,709,270343],[7,8,1627,5319,68,669,207528],[7,9,2090,7112,91,724,190129],[7,10,1814,6589,85,934,355073],[7,11,2992,9881,127,1417,402625],[8,0,546,2698,35,336,106785],[8,1,433,2492,32,285,111988],[8,2,705,4215,54,467,150018],[8,3,1206,5538,71,569,148405],[8,4,1225,5554,71,572,173987],[8,5,789,4470,57,414,180457],[8,6,895,5206,67,641,206429],[8,7,1114,6352,81,679,192072],[8,8,822,4912,63,684,256294],[8,9,1213,6062,78,808,244341],[8,10,1342,7119,91,682,198800],[8,11,1660,9014,116,897,256857],[9,0,1645,5450,32,326,109599],[9,1,1797,5668,34,255,107754],[9,2,2287,8843,53,452,140232],[9,3,4154,15101,90,754,283401],[9,4,3463,12008,71,615,189959],[9,5,3943,11448,68,501,135475],[9,6,2295,8703,52,405,181550],[9,7,3977,11312,67,482,155335],[9,8,2650,9851,59,440,115671],[9,9,3065,11861,70,660,200923],[9,10,3812,14191,84,712,291897],[9,11,7200,21592,128,1151,354417],[10,0,901,4686,28,255,65281],[10,1,1271,5678,34,347,154921],[10,2,1516,7389,44,456,180371],[10,3,2572,12421,74,654,238068],[10,4,2012,10503,62,498,129577],[10,5,2017,10190,61,491,162564],[10,6,1634,8187,49,525,194838],[10,7,2346,11829,70,735,208129],[10,8,1969,8925,53,515,127549],[10,9,1531,9397,56,405,179834],[10,10,1885,10053,60,433,124480],[10,11,4219,20631,123,1092,368140],[11,0,599,1812,11,123,31982],[11,1,816,2185,13,131,31664],[11,2,1094,2924,17,161,30676],[11,3,1765,4679,28,218,50068],[11,4,1355,3261,19,137,22937],[11,5,1124,3179,19,145,35221],[11,6,972,2822,17,193,42691],[11,7,1464,4039,24,228,38151],[11,8,1354,3597,21,152,32994],[11,9,1573,4456,26,221,62216],[11,10,1412,4191,25,249,54253],[11,11,3151,7666,46,415,69355],[12,0,1661,5020,34,353,100832],[12,1,1287,4995,34,258,74815],[12,2,1948,7494,51,381,90835],[12,3,3312,12981,89,1023,326279],[12,4,4238,12489,86,650,220872],[12,5,2837,10591,73,668,175795],[12,6,2052,7765,53,433,120969],[12,7,3210,10923,75,738,226840],[12,8,2924,10099,69,716,233024],[12,9,2560,9004,62,453,120387],[12,10,3738,11683,80,742,232198],[12,11,6948,23365,160,1254,451512],[13,0,958,4599,32,347,109890],[13,1,830,4353,30,257,109924],[13,2,1012,6111,42,450,198844],[13,3,2492,11845,81,914,354538],[13,4,1533,9325,64,587,162315],[13,5,1381,8012,55,455,156224],[13,6,1411,8244,57,484,145682],[13,7,1969,11224,77,720,175975],[13,8,1434,8216,56,510,133292],[13,9,1683,7677,53,478,156056],[13,10,1819,9515,65,520,148398],[13,11,4107,17815,122,953,345378],[14,0,557,1544,11,123,23041],[14,1,607,1597,11,95,20761],[14,2,910,2227,15,149,27419],[14,3,1629,4265,29,216,44569],[14,4,1551,4115,28,314,56587],[14,5,1200,3368,23,206,45347],[14,6,898,2625,18,151,35615],[14,7,1441,3923,27,273,46454],[14,8,985,3135,22,199,40283],[14,9,1331,3352,23,192,36082],[14,10,1942,4724,32,259,51072],[14,11,2872,6871,47,338,88091],[15,0,951,3170,28,263,91763],[15,1,1243,4666,42,422,153041],[15,2,1701,5727,51,432,176581],[15,3,2734,9173,82,805,207707],[15,4,2456,7224,65,759,194478],[15,5,1921,5667,51,430,108067],[15,6,1763,5602,50,411,104315],[15,7,3176,9021,81,691,280847],[15,8,2126,6636,59,559,151367],[15,9,1997,6497,58,551,184786],[15,10,2631,9390,84,701,195816],[15,11,3932,12189,109,1183,328754],[16,0,778,3510,31,249,61434],[16,1,773,4262,38,432,127091],[16,2,954,4840,43,497,136761],[16,3,1125,6534,58,432,137346],[16,4,978,5983,53,505,183981],[16,5,1103,6381,57,506,228556],[16,6,1011,5839,52,398,101176],[16,7,1289,6643,59,428,132073],[16,8,1082,5567,50,367,108765],[16,9,1400,6593,59,481,135781],[16,10,1458,7847,70,584,168895],[16,11,2625,10578,95,728,326705],[17,0,845,2978,19,154,52227],[17,1,1053,3670,23,183,45664],[17,2,1689,6333,40,291,120850],[17,3,3592,10706,68,740,287684],[17,4,2898,8925,57,665,275429],[17,5,2585,8702,55,473,157054],[17,6,1540,5913,38,359,146224],[17,7,3377,10025,64,535,195305],[17,8,2220,6519,42,341,89925],[17,9,2305,8806,56,448,126362],[17,10,2520,9054,58,455,112108],[17,11,5832,16270,104,1030,332446],[18,0,569,3181,20,196,57958],[18,1,625,3297,21,183,46026],[18,2,1149,5271,34,247,93301],[18,3,1503,7635,49,523,165329],[18,4,1443,7459,47,493,161657],[18,5,1330,7193,46,446,119037],[18,6,1515,6800,43,332,128468],[18,7,1860,8603,55,506,157853],[18,8,1363,7860,50,424,131732],[18,9,1352,7621,49,389,137387],[18,10,1447,8775,56,538,160764],[18,11,2682,14063,90,845,383662],[19,0,368,1051,7,67,18141],[19,1,542,1463,9,96,16733],[19,2,811,2220,14,113,29350],[19,3,871,2721,17,126,21198],[19,4,1112,2700,17,128,25325],[19,5,936,2512,16,171,30199],[19,6,751,2431,15,131,24243],[19,7,1161,2781,18,182,45055],[19,8,959,2611,17,133,34786],[19,9,772,2352,15,160,26674],[19,10,1150,3399,22,191,37458],[19,11,1667,4822,31,342,60802],[20,0,314,1148,23,186,80798],[20,1,607,1806,36,397,126227],[20,2,517,1803,35,356,141711],[20,3,1042,3157,62,550,152813],[20,4,1001,3049,60,689,237141],[20,5,862,2642,52,435,111710],[20,6,678,2364,46,333,145857],[20,7,946,3334,66,616,189545],[20,8,769,2592,51,433,128028],[20,9,827,2876,57,446,133642],[20,10,999,2992,59,510,177907],[20,11,1277,4279,84,692,202231],[21,0,255,1271,25,192,64386],[21,1,242,1396,27,227,56909],[21,2,295,1534,30,223,65460],[21,3,578,2687,53,469,133207],[21,4,382,2149,42,357,101458],[21,5,407,2036,40,427,183575],[21,6,426,2223,44,372,90878],[21,7,642,3022,59,643,195040],[21,8,459,2384,47,527,149910],[21,9,504,2264,45,326,97812],[21,10,621,2952,58,458,154833],[21,11,962,4578,90,816,279641],[22,0,687,2436,20,156,50124],[22,1,627,2169,18,167,50755],[22,2,986,3417,28,317,115516],[22,3,1440,5108,41,454,128448],[22,4,1196,4617,37,270,94332],[22,5,1446,4152,34,285,81296],[22,6,1158,3864,31,226,67932],[22,7,1369,4581,37,272,69543],[22,8,1357,4174,34,366,123657],[22,9,1235,4752,39,326,129911],[22,10,1432,5366,44,477,211451],[22,11,3183,9303,76,738,241656],[23,0,341,1581,13,113,27049],[23,1,469,2162,18,142,34632],[23,2,464,2650,22,203,87388],[23,3,968,5164,42,314,100602],[23,4,715,4383,36,366,126402],[23,5,692,3837,31,344,117185],[23,6,611,2851,23,241,69681],[23,7,987,5010,41,456,191723],[23,8,587,3623,29,326,104745],[23,9,711,3575,29,268,120980],[23,10,1055,4771,39,409,113371],[23,11,1708,7583,62,613,233050],[24,0,369,1174,13,105,45291],[24,1,428,1512,17,171,42702],[24,2,497,1821,20,226,98450],[24,3,1163,3295,37,267,66195],[24,4,903,2961,33,362,119296],[24,5,699,2548,29,336,84925],[24,6,731,2106,24,174,57335],[24,7,1252,3802,43,367,108429],[24,8,839,2532,28,242,77938],[24,9,749,2629,29,227,85005],[24,10,1327,3839,43,404,109559],[24,11,1986,5840,65,545,212229],[25,0,194,661,10,75,28997],[25,1,229,740,11,97,25019],[25,2,278,943,14,133,37651],[25,3,482,1389,21,163,40036],[25,4,377,1310,20,220,89553],[25,5,366,1414,21,241,63202],[25,6,249,969,15,120,29533],[25,7,356,1217,18,131,52411],[25,8,349,1159,17,195,67474],[25,9,407,1375,21,155,62330],[25,10,445,1569,24,173,47385],[25,11,789,2582,39,293,81683],[26,2,136,388,5,40,12292],[26,3,229,652,9,99,35640],[26,4,187,657,9,65,18666],[26,5,247,829,11,101,36475],[26,6,271,923,13,141,42372],[26,7,334,1158,16,132,40055],[26,8,299,889,12,90,26027],[26,9,351,1029,14,105,30683],[26,10,316,1015,14,122,47034],[26,11,448,1412,19,168,53166],[27,0,1501,4473,43,331,87753],[27,1,1565,4614,45,403,98650],[27,2,2065,6714,65,491,181928],[27,3,3697,10284,100,1072,368174],[27,4,2430,8529,83,898,360935],[27,5,3264,10997,107,803,210276],[27,6,3581,10349,101,1162,482275],[27,7,3620,12660,123,1234,392519],[27,8,3686,10103,98,810,304007],[27,9,3942,13200,128,999,331901],[27,10,4846,13712,133,1424,625916],[27,11,5641,17382,169,1407,471070],[28,0,714,3843,37,338,94751],[28,1,1200,4919,48,382,170354],[28,2,1237,5199,51,595,158267],[28,3,2373,10484,102,776,221408],[28,4,1802,7350,71,682,203773],[28,5,1654,7655,74,866,208586],[28,6,1428,7156,70,813,284012],[28,7,2895,12304,120,868,376880],[28,8,1930,10764,105,1197,323440],[28,9,2512,10388,101,882,346624],[28,10,2405,10624,103,1100,455485],[28,11,4096,16385,159,1554,372960],[29,0,1167,3057,23,205,76916],[29,1,1166,3249,24,243,72255],[29,2,1276,4098,30,220,82830],[29,3,2574,8710,65,498,134673],[29,4,2152,6767,50,412,154620],[29,5,2193,6732,50,433,167658],[29,6,1590,5123,38,343,143105],[29,7,3201,9436,70,793,190912],[29,8,2717,8002,60,591,167708],[29,9,2122,6647,49,431,134657],[29,10,3908,10617,79,630,230740],[29,11,5366,12666,94,799,195411],[30,0,519,2701,20,212,60635],[30,1,559,2533,19,141,48080],[30,2,804,3621,27,203,71293],[30,3,1508,6940,52,472,112709],[30,4,1543,6315,47,519,129275],[30,5,1011,5053,38,351,142771],[30,6,852,4409,33,283,71486],[30,7,1620,8523,63,604,272220],[30,8,1289,6717,50,385,112344],[30,9,1367,7473,56,418,120208],[30,10,2122,8763,65,582,143474],[30,11,2548,10997,82,861,211710],[31,0,327,1031,13,114,41032],[31,1,480,1312,16,133,34804],[31,2,613,1683,21,157,49889],[31,3,1467,3776,47,397,108081],[31,4,1080,2821,35,266,92555],[31,5,1019,3302,41,319,90095],[31,6,990,2655,33,334,139242],[31,7,1538,4311,54,433,139646],[31,8,1156,3812,48,371,100820],[31,9,1045,3353,42,441,112536],[31,10,1289,3667,46,397,100545],[31,11,1801,5023,63,652,165377],[32,0,279,1133,14,102,36972],[32,1,228,1176,15,118,33852],[32,2,332,1533,19,202,59101],[32,3,663,3431,43,334,81030],[32,4,721,2986,37,350,129799],[32,5,541,2425,30,346,94331],[32,6,507,2282,28,226,68400],[32,7,976,3974,50,427,112308],[32,8,786,3367,42,352,120187],[32,9,759,3200,40,322,112504],[32,10,689,3169,39,344,101012],[32,11,1221,5796,72,780,336707],[33,0,1060,3565,21,169,41303],[33,1,1440,4709,28,240,89965],[33,2,1836,5961,35,293,79562],[33,3,3582,11217,67,596,232182],[33,4,3129,9461,56,635,257140],[33,5,2562,7993,47,408,129696],[33,6,2312,6371,38,382,99569],[33,7,4073,12367,73,665,192151],[33,8,2620,7958,47,435,137296],[33,9,3330,10879,65,501,164602],[33,10,3446,11832,70,579,193524],[33,11,6400,16776,100,1098,321245],[34,0,748,3155,19,178,58709],[34,1,690,3184,19,147,53178],[34,2,1034,4325,26,267,73533],[34,3,2058,10521,62,501,135985],[34,4,1437,6280,37,278,70883],[34,5,1570,7291,43,353,95957],[34,6,1238,5835,35,351,102450],[34,7,2057,10623,63,515,159063],[34,8,1557,7761,46,368,120021],[34,9,1718,8798,52,611,174030],[34,10,1856,10019,60,667,244083],[34,11,4591,17660,105,752,297260],[35,0,1171,3029,20,163,52903],[35,1,1566,4408,29,336,91278],[35,2,1726,5998,40,343,151538],[35,3,2481,8584,57,422,184401],[35,4,2665,7900,52,505,120987],[35,5,2528,6708,44,410,142295],[35,6,1986,6142,41,459,142843],[35,7,3164,8472,56,447,187576],[35,8,2798,9423,62,487,161099],[35,9,2620,8724,58,584,175179],[35,10,3428,9609,63,665,267645],[35,11,5379,14628,97,818,278621],[36,0,698,3243,21,207,71207],[36,1,646,3447,23,228,96803],[36,2,987,4424,29,316,75433],[36,3,1530,8370,55,527,219505],[36,4,1710,7733,51,586,162502],[36,5,1273,7036,46,367,113505],[36,6,1012,5253,35,251,61078],[36,7,2190,9515,63,458,146445],[36,8,2085,8475,56,604,197904],[36,9,1612,8601,57,574,142453],[36,10,2001,8347,55,468,125619],[36,11,4270,16150,107,1198,343025],[37,0,452,1234,11,105,25749],[37,1,299,1051,9,105,36315],[37,2,492,1492,13,102,33189],[37,3,969,3281,29,257,75098],[37,4,727,2583,23,181,61037],[37,5,1188,3068,27,271,111011],[37,6,848,2538,23,198,63202],[37,7,910,2886,26,227,94457],[37,8,1123,2996,27,194,53875],[37,9,841,2597,23,256,70028],[37,10,972,3430,31,276,95355],[37,11,2489,5886,53,431,149313],[38,0,218,1071,10,85,22378],[38,1,217,1097,10,75,33772],[38,2,272,1516,14,114,29290],[38,3,563,2406,22,177,45853],[38,4,424,2192,20,212,94723],[38,5,581,2736,24,175,47118],[38,6,445,1810,16,171,48716],[38,7,719,3155,28,218,75378],[38,8,656,2689,24,241,96870],[38,9,557,3068,27,195,65317],[38,10,739,3463,31,247,78018],[38,11,1126,4949,44,333,109377],[39,0,1080,3008,19,160,42487],[39,1,1270,3454,22,209,77784],[39,2,1365,3749,23,224,101608],[39,3,2705,7493,47,379,115121],[39,4,2050,7075,44,327,131807],[39,5,2208,6507,41,369,124305],[39,6,2567,7099,44,322,89329],[39,7,2507,7981,50,424,120489],[39,8,2811,7399,46,478,198837],[39,9,2530,6948,43,439,182446],[39,10,3083,8375,52,393,139350],[39,11,6873,18211,113,1050,452593],[40,0,523,2778,17,182,50027],[40,1,732,3140,20,157,59968],[40,2,602,3387,21,174,47788],[40,3,1607,6947,43,468,190411],[40,4,1671,7716,48,358,91263],[40,5,1512,6243,39,369,100574],[40,6,1327,6099,38,349,89550],[40,7,1768,7803,49,363,87685],[40,8,1131,5993,37,312,126345],[40,9,1692,7933,49,435,108594],[40,10,1675,8298,52,399,107081],[40,11,2464,12078,75,777,277522],[41,0,193,620,12,126,34928],[41,1,198,522,10,86,26634],[41,2,314,863,17,165,50145],[41,3,500,1354,27,213,63147],[41,4,477,1452,29,222,58337],[41,5,413,1366,27,218,78530],[41,6,376,1198,24,218,76916],[41,7,523,1690,33,285,128914],[41,8,440,1166,23,165,56410],[41,9,496,1431,28,218,74997],[41,10,706,2056,40,359,117145],[41,11,1086,3058,60,490,212317],[42,0,97,463,9,69,24434],[42,1,137,566,11,104,44054],[42,2,153,819,16,152,37878],[42,3,300,1247,25,210,53635],[42,4,203,1037,20,149,40982],[42,5,250,1043,21,233,59627],[42,6,267,1179,23,220,63133],[42,7,321,1346,26,248,60285],[42,8,292,1208,24,246,65384],[42,9,253,1383,27,211,56530],[42,10,392,1823,36,408,128600],[42,11,548,2696,53,472,186093],[43,0,182,648,5,50,20715],[43,1,343,939,7,64,27025],[43,2,331,1128,9,93,27055],[43,3,604,1719,14,125,37785],[43,4,521,1783,14,161,41039],[43,5,541,1628,13,152,39346],[43,6,515,1734,14,101,24140],[43,7,941,2606,21,164,53170],[43,8,738,2177,17,132,40204],[43,9,708,2433,19,195,47700],[43,10,855,2432,19,202,54361],[43,11,1270,3987,32,282,98211],[44,0,113,582,5,44,14239],[44,1,215,906,7,77,23404],[44,2,172,963,8,68,17852],[44,3,357,1978,16,133,36170],[44,4,310,1540,12,105,34185],[44,5,316,1471,12,86,35360],[44,6,275,1365,11,117,49514],[44,7,358,1969,16,167,40560],[44,8,367,1980,16,161,62997],[44,9,343,1802,14,156,70269],[44,10,650,2672,21,183,70997],[44,11,1042,3821,30,311,108379],[45,1,203,530,6,61,14982],[45,2,259,807,9,102,28682],[45,3,391,1153,13,103,37923],[45,4,536,1604,18,170,71886],[45,5,460,1201,13,112,49576],[45,6,498,1469,16,165,69502],[45,7,891,2491,28,326,105918],[45,8,558,1610,18,169,42988],[45,9,652,1811,20,153,43490],[45,10,728,2088,23,241,62147],[45,11,1499,3455,39,291,110994],[46,4,108,314,5,39,14589],[46,5,182,539,8,60,15206],[46,6,210,611,9,74,23416],[46,7,355,1023,15,133,31882],[46,8,278,754,11,93,37449],[46,9,262,707,10,79,29496],[46,10,384,1248,18,190,82921],[46,11,608,1612,24,223,78582],[47,0,45,138,2,19,6111],[47,1,50,157,2,15,3866],[47,2,52,149,2,15,4211],[47,3,77,262,4,29,10269],[47,4,90,265,4,40,9539],[47,5,93,319,4,32,10269],[47,6,87,253,3,27,8059],[47,7,104,334,5,48,16386],[47,8,97,329,4,39,13116],[47,9,144,402,5,54,15138],[47,10,106,363,5,47,12197],[47,11,244,694,9,77,20156]],"inv":[{"k":0,"s":0,"vel":70.9,"oh":3536,"ib":0,"unit":26.28},{"k":0,"s":1,"vel":43.5,"oh":2737,"ib":0,"unit":37.4},{"k":0,"s":2,"vel":35.9,"oh":1480,"ib":1616,"unit":19.71},{"k":0,"s":3,"vel":34.1,"oh":651,"ib":0,"unit":49.67},{"k":0,"s":4,"vel":32.1,"oh":1124,"ib":450,"unit":44.23},{"k":0,"s":5,"vel":29.9,"oh":2578,"ib":0,"unit":32.06},{"k":0,"s":6,"vel":25.0,"oh":694,"ib":1125,"unit":42.36},{"k":0,"s":7,"vel":36.0,"oh":4304,"ib":0,"unit":12.0},{"k":0,"s":8,"vel":19.4,"oh":277,"ib":407,"unit":39.45},{"k":0,"s":9,"vel":16.2,"oh":1166,"ib":0,"unit":22.57},{"k":0,"s":10,"vel":14.3,"oh":458,"ib":300,"unit":16.3},{"k":0,"s":11,"vel":12.0,"oh":652,"ib":0,"unit":20.43},{"k":1,"s":0,"vel":41.8,"oh":1531,"ib":1881,"unit":26.28},{"k":1,"s":1,"vel":22.2,"oh":473,"ib":665,"unit":37.4},{"k":1,"s":2,"vel":19.6,"oh":1124,"ib":0,"unit":19.71},{"k":1,"s":3,"vel":26.6,"oh":1165,"ib":799,"unit":49.67},{"k":1,"s":4,"vel":22.5,"oh":409,"ib":675,"unit":44.23},{"k":1,"s":5,"vel":11.4,"oh":801,"ib":0,"unit":32.06},{"k":1,"s":6,"vel":22.3,"oh":1352,"ib":0,"unit":42.36},{"k":1,"s":7,"vel":21.1,"oh":2137,"ib":0,"unit":12.0},{"k":1,"s":8,"vel":9.5,"oh":451,"ib":0,"unit":39.45},{"k":1,"s":9,"vel":10.3,"oh":302,"ib":0,"unit":22.57},{"k":1,"s":10,"vel":10.9,"oh":710,"ib":0,"unit":16.3},{"k":1,"s":11,"vel":4.4,"oh":160,"ib":0,"unit":20.43}]};
-const M=D.months, NM=M.length;
-// record fields
-const F={m:0,k:1,s:2,u:3,o:4,r:5,g:6,rf:7,v:8,n:9,ref:10,fba:11,st:12,cg:13,ad:14,as:15};
-const COL=['#17665d','#d9a441'];
-const st={mk:'all',from:0,to:NM-1,sort:{sku:'n',camp:'sp'}};
-const fmt=x=>Math.round(x).toLocaleString('en-US');
-const aed=x=>'AED '+fmt(x);
-const short=x=>{const a=Math.abs(x);return (x<0?'-':'')+(a>=1e6?(a/1e6).toFixed(2)+'M':a>=1e4?Math.round(a/1e3)+'K':fmt(a))};
-const pct=(x,d=1)=>isFinite(x)?(x*100).toFixed(d)+'%':'–';
-const $=id=>document.getElementById(id);
-function sum(rows){const t={u:0,o:0,r:0,g:0,rf:0,v:0,n:0,ref:0,fba:0,st:0,cg:0,ad:0,as:0};
- for(const r of rows){t.u+=r[3];t.o+=r[4];t.r+=r[5];t.g+=r[6];t.rf+=r[7];t.v+=r[8];t.n+=r[9];t.ref+=r[10];t.fba+=r[11];t.st+=r[12];t.cg+=r[13];t.ad+=r[14];t.as+=r[15];}
- t.fees=t.ref+t.fba+t.st; t.pay=t.n-t.fees-t.ad; t.profit=t.pay-t.cg; return t;}
-function sel(o={}){const mk=o.mk===undefined?st.mk:o.mk,f=o.from===undefined?st.from:o.from,t=o.to===undefined?st.to:o.to;
- return D.recs.filter(r=>(mk==='all'||r[1]===mk)&&r[0]>=f&&r[0]<=t);}
-function delta(cur,prev,kind){
- if(prev===null||!prev)return '<span class="d">&nbsp;</span>';
- if(kind==='pp'){const d=(cur-prev)*100;const good=d>=0;return `<span class="d">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)} pp vs prev. period</span>`}
- const d=(cur-prev)/prev*100;return `<span class="d">${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(1)}% vs prev. period</span>`}
-function kpis(){
- const t=sum(sel());const len=st.to-st.from+1;const pf=st.from-len;
- let p=null;if(pf>=0){p=sum(sel({from:pf,to:st.from-1}))}
- const A=x=>'AED '+short(x);
- const items=[
-  ['Net sales',A(t.n),delta(t.n,p&&p.n),'ex VAT, after refunds',aed(t.n)],
-  ['Orders',fmt(t.o),delta(t.o,p&&p.o)],
-  ['Units sold',fmt(t.u),delta(t.u,p&&p.u)],
-  ['Returns rate',pct(t.r/t.u),p?delta(t.r/t.u,p.r/p.u,'pp'):'' ,'returned units / units'],
-  ['Amazon fees',A(t.fees),delta(t.fees,p&&p.fees),pct(t.fees/t.n)+' of net sales',aed(t.fees)],
-  ['Ad spend',A(t.ad),delta(t.ad,p&&p.ad),pct(t.ad/t.n)+' of net sales',aed(t.ad)],
-  ['ACoS',pct(t.ad/t.as),p?delta(t.ad/t.as,p.ad/p.as,'pp'):'','ad spend / ad sales'],
-  ['TACoS',pct(t.ad/t.g),p?delta(t.ad/t.g,p.ad/p.g,'pp'):'','ad spend / gross sales'],
-  ['Net payout',A(t.pay),delta(t.pay,p&&p.pay),pct(t.pay/t.n)+' of net sales',aed(t.pay)],
-  ['Margin',pct(t.profit/t.n),p?delta(t.profit/t.n,p.profit/p.n,'pp'):'','profit after COGS / net sales']
- ];
- $('kpis').innerHTML=items.map(i=>`<div class="card"><div class="l">${i[0]}</div><strong title="${i[4]||''}">${i[1]}</strong><div>${i[2]||''}</div><div class="d">${i[3]||''}</div></div>`).join('');
-}
-function trend(){
- const W=900,H=300,L=56,R=16,T=14,B=34;const rows=D.recs.filter(r=>st.mk==='all'||r[1]===st.mk);
- const byM=[...Array(NM)].map(()=>({n:[0,0],pay:0}));
- for(const r of rows){const x=byM[r[0]];x.n[r[1]]+=r[9];x.pay+=r[9]-r[10]-r[11]-r[12]-r[14];}
- const mx=Math.max(...byM.map(x=>x.n[0]+x.n[1]))*1.08;const bw=(W-L-R)/NM;
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly net sales and payout">`;
- for(let i=0;i<=4;i++){const y=T+(H-T-B)*(1-i/4);s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e2ebed"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="#49636b">${short(mx*i/4)}</text>`}
- let pts=[];
- byM.forEach((x,i)=>{const on=i>=st.from&&i<=st.to;const op=on?1:.3;let y0=H-B;const x0=L+i*bw+bw*.16,w=bw*.68;
-  [0,1].forEach(k=>{const h=x.n[k]/mx*(H-T-B);if(h>0){s+=`<rect x="${x0}" y="${y0-h}" width="${w}" height="${h}" fill="${COL[k]}" opacity="${op}"><title>${M[i]} · ${D.mkt[k].name}: ${aed(x.n[k])}</title></rect>`;y0-=h}});
-  s+=`<text x="${x0+w/2}" y="${H-14}" text-anchor="middle" font-size="11" fill="#49636b">${D.short[i]}</text>`;
-  if(i===0||D.short[i]==='Jan')s+=`<text x="${x0+w/2}" y="${H-2}" text-anchor="middle" font-size="10" fill="#7a8f95">${M[i].slice(-4)}</text>`;
-  pts.push([x0+w/2,H-B-x.pay/mx*(H-T-B),on,x.pay,i]);});
- s+=`<polyline fill="none" stroke="#ac6350" stroke-width="2.5" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`;
- pts.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.6" fill="#ac6350" opacity="${p[2]?1:.35}"><title>${M[p[4]]} net payout: ${aed(p[3])}</title></circle>`);
- s+='</svg>';$('trend').innerHTML=s;
- $('trendLeg').innerHTML=D.mkt.map((m,k)=>`<span><i style="background:${COL[k]}"></i>${m.name} net sales</span>`).join('')+'<span><i style="background:#ac6350"></i>Net payout</span>';
-}
-function wf(){
- const t=sum(sel());
- const steps=[['Gross sales (incl. VAT)',t.g,'tot'],['Refunds',-t.rf],['VAT collected',-t.v],['Referral fees',-t.ref],['FBA fulfilment',-t.fba],['Storage fees',-t.st],['Advertising',-t.ad],['Net payout',t.pay,'tot'],['COGS',-t.cg],['Contribution profit',t.profit,'tot']];
- const W=900,H=330,L=10,R=10,T=26,B=62;const bw=(W-L-R)/steps.length;const mx=t.g*1.04;const Y=v=>T+(H-T-B)*(1-v/mx);
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Fee waterfall">`;let run=0;
- steps.forEach((p,i)=>{const x=L+i*bw+bw*.14,w=bw*.72;let a,b,c;
-  if(p[2]==='tot'){a=0;b=p[1];run=p[1];c=i===0?'#102f37':(i===7?'#17665d':'#2d8a7f')}
-  else{a=run+p[1];b=run;run=a;c='#ac6350'}
-  const y1=Y(Math.max(a,b)),y2=Y(Math.min(a,b));
-  s+=`<rect x="${x}" y="${y1}" width="${w}" height="${Math.max(2,y2-y1)}" rx="3" fill="${c}"><title>${p[0]}: ${aed(p[1])}</title></rect>`;
-  s+=`<text x="${x+w/2}" y="${y1-6}" text-anchor="middle" font-size="12" font-weight="600" fill="#142b33">${p[2]==='tot'?'':'−'}${short(Math.abs(p[1]))}</text>`;
-  s+=`<text x="${x+w/2}" y="${H-B+16}" text-anchor="middle" font-size="11" fill="#142b33">${p[0].split(' (')[0].split(' ').map((q,j,arr)=>arr.length>1?`<tspan x="${x+w/2}" dy="${j?13:0}">${q}</tspan>`:q).join('')}</text>`;
-  s+=`<text x="${x+w/2}" y="${H-4}" text-anchor="middle" font-size="10" fill="#7a8f95">${pct(Math.abs(p[1])/t.g)}</text>`;
- });
- s+='</svg>';$('wf').innerHTML=s;
- const calc=t.g-t.rf-t.v-t.ref-t.fba-t.st-t.ad;
- $('chk').innerHTML=`Check: ${fmt(t.g)} − ${fmt(t.rf)} − ${fmt(t.v)} − ${fmt(t.ref)} − ${fmt(t.fba)} − ${fmt(t.st)} − ${fmt(t.ad)} = ${fmt(calc)} ${calc===t.pay?'✔ ties to net payout':'✘ mismatch'}. VAT collected is passed on to the tax authority (UAE FTA / KSA ZATCA); Amazon fees are shown ex VAT. Percentages are shares of gross sales.`;
-}
-function mktTable(){
- const rows=D.mkt.map((m,k)=>[m,sum(sel({mk:k}))]);const tt=sum(sel({mk:'all'}));
- let h='<table><thead><tr><th>Marketplace</th><th>Net sales</th><th>Share</th><th>Orders</th><th>Returns</th><th>Fees</th><th>Ads</th><th>Net payout</th><th>Margin</th></tr></thead><tbody>';
- for(const [m,t] of rows)h+=`<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${COL[D.mkt.indexOf(m)]};margin-right:6px"></i>${m.name}</td><td>${fmt(t.n)}</td><td>${pct(t.n/tt.n,0)}</td><td>${fmt(t.o)}</td><td>${pct(t.r/t.u)}</td><td>${fmt(t.fees)}</td><td>${fmt(t.ad)}</td><td>${fmt(t.pay)}</td><td>${pct(t.profit/t.n)}</td></tr>`;
- h+=`</tbody><tfoot><tr><td>Total</td><td>${fmt(tt.n)}</td><td>100%</td><td>${fmt(tt.o)}</td><td>${pct(tt.r/tt.u)}</td><td>${fmt(tt.fees)}</td><td>${fmt(tt.ad)}</td><td>${fmt(tt.pay)}</td><td>${pct(tt.profit/tt.n)}</td></tr></tfoot></table>`;
- $('mkt').innerHTML=h;
-}
-function monTable(){
- let h='<table><thead><tr><th>Month</th><th>Orders</th><th>Net sales</th><th>Fees</th><th>Ads</th><th>Net payout</th><th>Margin</th></tr></thead><tbody>';
- for(let i=0;i<NM;i++){const t=sum(sel({from:i,to:i}));const on=i>=st.from&&i<=st.to;h+=`<tr class="${on?'':'dim'}"><td>${M[i]}</td><td>${fmt(t.o)}</td><td>${fmt(t.n)}</td><td>${fmt(t.fees)}</td><td>${fmt(t.ad)}</td><td>${fmt(t.pay)}</td><td>${pct(t.profit/t.n)}</td></tr>`}
- const a=sum(sel({from:0,to:NM-1})),p=sum(sel());
- h+=`</tbody><tfoot><tr><td>Selected period</td><td>${fmt(p.o)}</td><td>${fmt(p.n)}</td><td>${fmt(p.fees)}</td><td>${fmt(p.ad)}</td><td>${fmt(p.pay)}</td><td>${pct(p.profit/p.n)}</td></tr><tr><td>All 12 months</td><td>${fmt(a.o)}</td><td>${fmt(a.n)}</td><td>${fmt(a.fees)}</td><td>${fmt(a.ad)}</td><td>${fmt(a.pay)}</td><td>${pct(a.profit/a.n)}</td></tr></tfoot></table>`;
- $('mon').innerHTML=h;
-}
-function skuTable(){
- const rows=D.skus.map((s,i)=>{const t=sum(sel().filter(r=>r[2]===i));t.i=i;return t}).filter(t=>t.u>0);
- const key=st.sort.sku;const val=t=>key==='ret'?t.r/t.u:key==='acos'?(t.as?t.ad/t.as:0):key==='mar'?t.profit/t.n:t[key];
- rows.sort((a,b)=>val(b)-val(a));const mx=Math.max(...rows.map(t=>t.n));
- const th=(k,l)=>`<th data-s="${k}" data-t="sku">${l}${key===k?' ▾':''}</th>`;
- let h=`<table><thead><tr><th>Product</th><th style="text-align:left">ASIN</th>${th('u','Units')}${th('n','Net sales')}<th></th>${th('ret','Returns')}${th('fees','Fees')}${th('ad','Ad spend')}${th('acos','ACoS')}${th('pay','Net payout')}${th('mar','Margin')}</tr></thead><tbody>`;
- for(const t of rows){const s=D.skus[t.i];h+=`<tr><td>${s.name}<div class="asin">${s.cat}</div></td><td class="asin l2">${s.asin}</td><td>${fmt(t.u)}</td><td>${fmt(t.n)}</td><td style="width:90px"><div class="bar" style="width:${t.n/mx*80}px"></div></td><td>${pct(t.r/t.u)}</td><td>${fmt(t.fees)}</td><td>${fmt(t.ad)}</td><td>${t.as?pct(t.ad/t.as):'–'}</td><td>${fmt(t.pay)}</td><td>${pct(t.profit/t.n)}</td></tr>`}
- $('sku').innerHTML=h+'</tbody></table>';
-}
-function campTable(){
- const f=sel();const agg={};
- for(const c of D.cm){if(c[1]<st.from||c[1]>st.to)continue;const cp=D.camps[c[0]-1];if(st.mk!=='all'&&cp.k!==st.mk)continue;
-  const a=agg[c[0]]||(agg[c[0]]={sp:0,sa:0,ao:0,cl:0,im:0});a.sp+=c[2];a.sa+=c[3];a.ao+=c[4];a.cl+=c[5];a.im+=c[6]}
- const gSku={};for(const r of f){const k=r[1]+'-'+r[2];gSku[k]=(gSku[k]||0)+r[6]}
- const rows=Object.keys(agg).map(id=>{const a=agg[id],c=D.camps[id-1];return{c,...a}});
- const key=st.sort.camp;const val=x=>key==='acos'?x.sp/x.sa:key==='roas'?x.sa/x.sp:x[key];rows.sort((a,b)=>val(b)-val(a));
- const th=(k,l)=>`<th data-s="${k}" data-t="camp">${l}${key===k?' ▾':''}</th>`;
- let h=`<table><thead><tr><th>Campaign</th><th style="text-align:left">Market</th><th style="text-align:left">Type</th><th style="text-align:left">ASIN</th><th>Impr.</th><th>Clicks</th><th>CTR</th><th>CPC</th>${th('sp','Spend')}<th>Ad orders</th>${th('sa','Ad sales')}${th('acos','ACoS')}${th('roas','ROAS')}</tr></thead><tbody>`;
- let T={sp:0,sa:0,ao:0,cl:0,im:0};
- for(const x of rows){T.sp+=x.sp;T.sa+=x.sa;T.ao+=x.ao;T.cl+=x.cl;T.im+=x.im;
-  h+=`<tr><td>${x.c.name}</td><td class="l2">${D.mkt[x.c.k].id}</td><td class="l2">${x.c.t}</td><td class="asin l2">${D.skus[x.c.s].asin}</td><td>${fmt(x.im)}</td><td>${fmt(x.cl)}</td><td>${pct(x.cl/x.im,2)}</td><td>${(x.sp/x.cl).toFixed(2)}</td><td>${fmt(x.sp)}</td><td>${fmt(x.ao)}</td><td>${fmt(x.sa)}</td><td>${pct(x.sp/x.sa)}</td><td>${(x.sa/x.sp).toFixed(2)}</td></tr>`}
- const gt=sum(f);
- h+=`</tbody><tfoot><tr><td>Total (${rows.length} campaigns)</td><td></td><td></td><td></td><td>${fmt(T.im)}</td><td>${fmt(T.cl)}</td><td>${pct(T.cl/T.im,2)}</td><td>${(T.sp/T.cl).toFixed(2)}</td><td>${fmt(T.sp)}</td><td>${fmt(T.ao)}</td><td>${fmt(T.sa)}</td><td>${pct(T.sp/T.sa)}</td><td>${(T.sa/T.sp).toFixed(2)}</td></tr></tfoot></table>`;
- $('camp').innerHTML=h+`<div class="chk">Campaign spend total ${fmt(T.sp)} ${T.sp===gt.ad?'✔ ties to ad spend in the KPI tiles':'✘ mismatch'}; ad sales are ${pct(T.sa/gt.g,0)} of gross sales.</div>`;
-}
-function invTable(){
- const rows=D.inv.filter(x=>st.mk==='all'||x.k===st.mk).map(x=>({...x,days:x.vel?x.oh/x.vel:999,val:x.oh*x.unit}));
- rows.sort((a,b)=>a.days-b.days);
- let h='<table><thead><tr><th>Product</th><th style="text-align:left">ASIN</th><th style="text-align:left">Market</th><th>On hand</th><th>Inbound</th><th>Units/day</th><th>Days of cover</th><th>Status</th><th>Stock value (cost)</th></tr></thead><tbody>';let tv=0,to=0,ti=0;
- for(const x of rows){const s=D.skus[x.s];const cls=x.days<21?'low':x.days>90?'over':'ok';const lab=x.days<21?'Reorder now':x.days>90?'Overstock':'Healthy';tv+=x.val;to+=x.oh;ti+=x.ib;
-  h+=`<tr><td>${s.name}</td><td class="asin l2">${s.asin}</td><td class="l2">${D.mkt[x.k].id}</td><td>${fmt(x.oh)}</td><td>${fmt(x.ib)}</td><td>${x.vel.toFixed(1)}</td><td>${Math.round(x.days)}</td><td><span class="pill ${cls}">${lab}</span></td><td>${fmt(x.val)}</td></tr>`}
- $('inv').innerHTML=h+`</tbody><tfoot><tr><td>Total</td><td></td><td></td><td>${fmt(to)}</td><td>${fmt(ti)}</td><td></td><td></td><td></td><td>${fmt(tv)}</td></tr></tfoot></table>`;
-}
-function all(){kpis();trend();wf();mktTable();monTable();skuTable();campTable();invTable();}
-// controls
-function controls(){
- $('fMkt').innerHTML=[['all','All'],...D.mkt.map((m,k)=>[k,m.name])].map(([v,l])=>`<button data-mk="${v}" aria-pressed="${st.mk===v}">${l}</button>`).join('');
- const opts=M.map((m,i)=>`<option value="${i}">${m}</option>`).join('');$('fFrom').innerHTML=opts;$('fTo').innerHTML=opts;$('fFrom').value=st.from;$('fTo').value=st.to;
- const P=[['Full year',0,11],['Last 3 months',9,11],['Last 6 months',6,11],['Q3 2026',7,9]];
- $('fPreset').innerHTML=P.map(p=>`<button data-p="${p[1]},${p[2]}" aria-pressed="${st.from===p[1]&&st.to===p[2]}">${p[0]}</button>`).join('');
-}
-document.addEventListener('click',e=>{const b=e.target.closest('button[data-mk]');if(b){st.mk=b.dataset.mk==='all'?'all':+b.dataset.mk;controls();all();return}
- const p=e.target.closest('button[data-p]');if(p){[st.from,st.to]=p.dataset.p.split(',').map(Number);controls();all();return}
- const h=e.target.closest('th[data-s]');if(h){st.sort[h.dataset.t]=h.dataset.s;all()}});
-$('fFrom').onchange=e=>{st.from=+e.target.value;if(st.to<st.from)st.to=st.from;controls();all()};
-$('fTo').onchange=e=>{st.to=+e.target.value;if(st.from>st.to)st.from=st.to;controls();all()};
-controls();all();
-</script></body></html>
+const DATA={"generated_at":"05.12.2026 21:40 UTC+5","today":"2026-12-05","orders_from":"2026-11-01","bounds":{"today":["2026-12-05","2026-12-05"],"yesterday":["2026-12-04","2026-12-04"],"last7":["2026-11-29","2026-12-05"],"mtd":["2026-12-01","2026-12-05"],"last_month":["2026-11-01","2026-11-30"],"all":["2026-11-01","2026-12-05"]},"cur":{"AED":{"currency":"AED","cutoff":"2026-12-03","periods":{"today":{"orders":10,"units":16,"gross":1694.0,"promo":24.06,"sales":1669.94,"comm":220.43,"fba":167.8,"other":4.47,"fees_est":422.76,"sales_est":1669.94,"refunds":247.0,"fees":392.7,"gross_profit":1030.24,"ads":0.0,"service":0.0,"adjust":0.0,"net_payout":0.0,"payout_cover":"none","cogs":null},"yesterday":{"orders":19,"units":29,"gross":3001.0,"promo":37.11,"sales":2963.89,"comm":439.06,"fba":261.53,"other":7.62,"fees_est":708.21,"sales_est":2963.89,"refunds":0.0,"fees":708.21,"gross_profit":2255.68,"ads":0.0,"service":0.0,"adjust":0.0,"net_payout":0.0,"payout_cover":"none","cogs":null},"last7":{"orders":106,"units":161,"gross":16255.0,"promo":335.26,"sales":15919.74,"comm":2297.7,"fba":1472.02,"other":35.93,"fees_est":1130.97,"sales_est":4633.83,"refunds":723.82,"fees":3805.65,"gross_profit":11390.27,"ads":3102.19,"service":39.0,"adjust":22.75,"net_payout":4985.91,"payout_cover":"partial","cogs":null},"mtd":{"orders":71,"units":106,"gross":10964.0,"promo":199.87,"sales":10764.13,"comm":1557.27,"fba":1007.21,"other":24.76,"fees_est":1130.97,"sales_est":4633.83,"refunds":445.0,"fees":2589.24,"gross_profit":7729.89,"ads":1849.74,"service":39.0,"adjust":22.75,"net_payout":2577.98,"payout_cover":"partial","cogs":null},"last_month":{"orders":432,"units":642,"gross":64292.0,"promo":1177.26,"sales":63114.74,"comm":9126.05,"fba":5818.23,"other":151.71,"fees_est":0.0,"sales_est":0.0,"refunds":2213.33,"fees":15095.99,"gross_profit":45805.42,"ads":18676.91,"service":253.3,"adjust":24.5,"net_payout":26899.71,"payout_cover":"full","cogs":null},"all":{"orders":503,"units":748,"gross":75256.0,"promo":1377.13,"sales":73878.87,"comm":10683.32,"fba":6825.44,"other":176.47,"fees_est":1130.97,"sales_est":4633.83,"refunds":2658.33,"fees":17685.23,"gross_profit":53535.31,"ads":20526.65,"service":292.3,"adjust":47.25,"net_payout":29477.69,"payout_cover":"partial","cogs":null}},"daily":[{"date":"2026-11-01","orders":14,"units":25,"sales":2347.63,"refunds":0.0,"fees":586.45,"gross_profit":1761.18},{"date":"2026-11-02","orders":15,"units":24,"sales":2340.87,"refunds":0.0,"fees":564.93,"gross_profit":1775.94},{"date":"2026-11-03","orders":13,"units":17,"sales":1584.23,"refunds":0.0,"fees":389.55,"gross_profit":1194.68},{"date":"2026-11-04","orders":11,"units":17,"sales":1588.12,"refunds":0.0,"fees":386.33,"gross_profit":1201.79},{"date":"2026-11-05","orders":11,"units":15,"sales":1545.89,"refunds":0.0,"fees":371.05,"gross_profit":1174.84},{"date":"2026-11-06","orders":10,"units":13,"sales":1209.66,"refunds":0.0,"fees":303.69,"gross_profit":905.97},{"date":"2026-11-07","orders":14,"units":20,"sales":1898.53,"refunds":0.0,"fees":456.58,"gross_profit":1441.95},{"date":"2026-11-08","orders":14,"units":20,"sales":2070.15,"refunds":0.0,"fees":490.56,"gross_profit":1579.59},{"date":"2026-11-09","orders":14,"units":24,"sales":2248.0,"refunds":0.0,"fees":546.73,"gross_profit":1701.27},{"date":"2026-11-10","orders":14,"units":18,"sales":1534.09,"refunds":0.0,"fees":379.68,"gross_profit":1154.41},{"date":"2026-11-11","orders":13,"units":21,"sales":2175.05,"refunds":89.0,"fees":535.25,"gross_profit":1550.8},{"date":"2026-11-12","orders":11,"units":14,"sales":1354.0,"refunds":218.0,"fees":314.88,"gross_profit":821.12},{"date":"2026-11-13","orders":12,"units":20,"sales":2124.76,"refunds":0.0,"fees":510.23,"gross_profit":1614.53},{"date":"2026-11-14","orders":15,"units":23,"sales":1963.1,"refunds":89.0,"fees":470.85,"gross_profit":1403.25},{"date":"2026-11-15","orders":12,"units":17,"sales":1663.0,"refunds":0.0,"fees":405.35,"gross_profit":1257.65},{"date":"2026-11-16","orders":16,"units":24,"sales":2594.71,"refunds":159.0,"fees":584.41,"gross_profit":1851.3},{"date":"2026-11-17","orders":16,"units":22,"sales":2372.09,"refunds":208.0,"fees":556.33,"gross_profit":1607.76},{"date":"2026-11-18","orders":12,"units":16,"sales":1476.06,"refunds":0.0,"fees":367.83,"gross_profit":1108.23},{"date":"2026-11-19","orders":13,"units":22,"sales":2032.4,"refunds":0.0,"fees":500.65,"gross_profit":1531.75},{"date":"2026-11-20","orders":12,"units":22,"sales":2328.0,"refunds":89.0,"fees":554.16,"gross_profit":1684.84},{"date":"2026-11-21","orders":14,"units":18,"sales":1621.75,"refunds":89.0,"fees":382.4,"gross_profit":1150.35},{"date":"2026-11-22","orders":13,"units":16,"sales":1514.61,"refunds":170.21,"fees":358.03,"gross_profit":986.37},{"date":"2026-11-23","orders":14,"units":18,"sales":1984.43,"refunds":425.0,"fees":422.55,"gross_profit":1136.88},{"date":"2026-11-24","orders":11,"units":18,"sales":1923.7,"refunds":200.3,"fees":444.28,"gross_profit":1279.12},{"date":"2026-11-25","orders":13,"units":21,"sales":2015.24,"refunds":198.0,"fees":475.08,"gross_profit":1342.16},{"date":"2026-11-26","orders":15,"units":19,"sales":1906.14,"refunds":0.0,"fees":457.45,"gross_profit":1448.69},{"date":"2026-11-27","orders":27,"units":37,"sales":3532.1,"refunds":0.0,"fees":852.79,"gross_profit":2679.31},{"date":"2026-11-28","orders":28,"units":46,"sales":5010.82,"refunds":0.0,"fees":1211.51,"gross_profit":3799.31},{"date":"2026-11-29","orders":21,"units":30,"sales":2985.31,"refunds":65.0,"fees":713.46,"gross_profit":2206.85},{"date":"2026-11-30","orders":14,"units":25,"sales":2170.3,"refunds":213.82,"fees":502.95,"gross_profit":1453.53},{"date":"2026-12-01","orders":15,"units":21,"sales":2084.34,"refunds":198.0,"fees":480.44,"gross_profit":1405.9},{"date":"2026-12-02","orders":15,"units":22,"sales":2283.91,"refunds":0.0,"fees":567.02,"gross_profit":1716.89},{"date":"2026-12-03","orders":12,"units":18,"sales":1762.05,"refunds":0.0,"fees":440.87,"gross_profit":1321.18},{"date":"2026-12-04","orders":19,"units":29,"sales":2963.89,"refunds":0.0,"fees":708.21,"gross_profit":2255.68},{"date":"2026-12-05","orders":10,"units":16,"sales":1669.94,"refunds":247.0,"fees":392.7,"gross_profit":1030.24}],"skus":{"last7":[{"sku":"NH-BTL-750-BLK","asin":"B0NHCBF0E2","orders":23,"units":30,"sales":2641.99,"promo":28.01,"comm":395.24,"fba":218.69,"other":5.34,"fees":619.27,"refunds":0.0,"cogs":null,"gross_profit":2022.72,"margin":76.56,"est_lines":5},{"sku":"NH-PIL-STD","asin":"B0NH0MOUKY","orders":8,"units":14,"sales":1857.53,"promo":88.47,"comm":260.67,"fba":193.19,"other":2.89,"fees":456.75,"refunds":139.0,"cogs":null,"gross_profit":1261.78,"margin":67.93,"est_lines":2},{"sku":"NH-DIF-MINI","asin":"B0NHXLEBA8","orders":17,"units":19,"sales":1454.97,"promo":46.03,"comm":189.99,"fba":160.58,"other":4.05,"fees":354.62,"refunds":237.0,"cogs":null,"gross_profit":863.35,"margin":59.34,"est_lines":5},{"sku":"NH-MAT-10MM","asin":"B0NHA4TWVU","orders":9,"units":10,"sales":1163.09,"promo":26.91,"comm":160.42,"fba":102.34,"other":2.23,"fees":264.99,"refunds":119.0,"cogs":null,"gross_profit":779.1,"margin":66.99,"est_lines":3},{"sku":"NH-LMP-DIM","asin":"B0NHIWVT97","orders":9,"units":10,"sales":1075.0,"promo":15.0,"comm":160.54,"fba":86.65,"other":3.05,"fees":250.24,"refunds":0.0,"cogs":null,"gross_profit":824.76,"margin":76.72,"est_lines":4},{"sku":"NH-ORG-M","asin":"B0NHXST7QB","orders":9,"units":13,"sales":846.14,"promo":50.86,"comm":127.72,"fba":86.81,"other":3.36,"fees":217.89,"refunds":0.0,"cogs":null,"gross_profit":628.25,"margin":74.25,"est_lines":2},{"sku":"NH-TWL-3PC-WHT","asin":"B0NH93T1Z6","orders":4,"units":5,"sales":745.0,"promo":0.0,"comm":111.43,"fba":60.92,"other":0.97,"fees":173.32,"refunds":0.0,"cogs":null,"gross_profit":571.68,"margin":76.74,"est_lines":1},{"sku":"NH-MAT-6MM","asin":"B0NHIRI702","orders":5,"units":7,"sales":617.88,"promo":5.12,"comm":93.53,"fba":70.71,"other":2.64,"fees":166.88,"refunds":0.0,"cogs":null,"gross_profit":451.0,"margin":72.99,"est_lines":2},{"sku":"NH-TWL-6PC-WHT","asin":"B0NHZU1RIT","orders":2,"units":2,"sales":515.12,"promo":22.88,"comm":78.03,"fba":24.27,"other":0.36,"fees":102.66,"refunds":0.0,"cogs":null,"gross_profit":412.46,"margin":80.07,"est_lines":1},{"sku":"NH-MEAL-8PC","asin":"B0NHT5PGII","orders":3,"units":3,"sales":507.0,"promo":0.0,"comm":76.39,"fba":33.21,"other":1.27,"fees":110.87,"refunds":0.0,"cogs":null,"gross_profit":396.13,"margin":78.13,"est_lines":2},{"sku":"NH-MEAL-3PC","asin":"B0NHOHT8YV","orders":2,"units":6,"sales":474.0,"promo":0.0,"comm":71.1,"fba":66.04,"other":1.98,"fees":139.12,"refunds":0.0,"cogs":null,"gross_profit":334.88,"margin":70.65,"est_lines":2},{"sku":"NH-PIL-CONTOUR","asin":"B0NHFC5CJU","orders":2,"units":3,"sales":450.86,"promo":26.14,"comm":67.56,"fba":42.46,"other":1.1,"fees":111.12,"refunds":0.0,"cogs":null,"gross_profit":339.74,"margin":75.35,"est_lines":0},{"sku":"NH-BTL-750-SND","asin":"B0NHH7JSDN","orders":5,"units":5,"sales":445.0,"promo":0.0,"comm":56.89,"fba":37.19,"other":0.24,"fees":94.32,"refunds":89.0,"cogs":null,"gross_profit":261.68,"margin":58.8,"est_lines":1},{"sku":"NH-BTL-1000-STL","asin":"B0NHV2HG9M","orders":4,"units":4,"sales":436.0,"promo":0.0,"comm":65.1,"fba":32.16,"other":1.12,"fees":98.38,"refunds":0.0,"cogs":null,"gross_profit":337.62,"margin":77.44,"est_lines":1},{"sku":"NH-MUG-6PC","asin":"B0NHKQBZLG","orders":3,"units":4,"sales":427.5,"promo":8.5,"comm":62.95,"fba":38.22,"other":0.4,"fees":101.57,"refunds":0.0,"cogs":null,"gross_profit":325.93,"margin":76.24,"est_lines":0},{"sku":"NH-JAR-SET6","asin":"B0NHBDYU1V","orders":3,"units":3,"sales":387.0,"promo":0.0,"comm":58.32,"fba":28.49,"other":0.77,"fees":87.58,"refunds":0.0,"cogs":null,"gross_profit":299.42,"margin":77.37,"est_lines":1},{"sku":"NH-MUG-4PC","asin":"B0NHPAZ3D1","orders":3,"units":4,"sales":316.0,"promo":0.0,"comm":48.1,"fba":36.65,"other":1.38,"fees":86.13,"refunds":0.0,"cogs":null,"gross_profit":229.87,"margin":72.74,"est_lines":1},{"sku":"NH-DIF-LED-WD","asin":"B0NH86L84W","orders":1,"units":2,"sales":258.0,"promo":0.0,"comm":39.78,"fba":17.07,"other":0.0,"fees":56.85,"refunds":0.0,"cogs":null,"gross_profit":201.15,"margin":77.97,"est_lines":0},{"sku":"NH-BSK-FOLD-L","asin":"B0NHKRCNX9","orders":3,"units":3,"sales":237.0,"promo":0.0,"comm":36.3,"fba":25.41,"other":0.68,"fees":62.39,"refunds":0.0,"cogs":null,"gross_profit":174.61,"margin":73.68,"est_lines":0},{"sku":"NH-BTL-500-BLK","asin":"B0NHFP7274","orders":1,"units":3,"sales":207.0,"promo":0.0,"comm":31.79,"fba":22.29,"other":0.0,"fees":54.08,"refunds":0.0,"cogs":null,"gross_profit":152.92,"margin":73.87,"est_lines":0},{"sku":"NH-ORG-L","asin":"B0NHH0AIH5","orders":2,"units":2,"sales":178.0,"promo":0.0,"comm":26.54,"fba":12.51,"other":0.5,"fees":39.55,"refunds":0.0,"cogs":null,"gross_profit":138.45,"margin":77.78,"est_lines":0},{"sku":"NH-TWL-3PC-GRY","asin":"B0NH1UC4N4","orders":1,"units":1,"sales":134.77,"promo":14.23,"comm":20.22,"fba":12.03,"other":0.36,"fees":32.61,"refunds":0.0,"cogs":null,"gross_profit":102.16,"margin":75.8,"est_lines":1},{"sku":"NH-MEAL-5PC","asin":"B0NHJZMACT","orders":1,"units":1,"sales":119.0,"promo":0.0,"comm":17.85,"fba":11.4,"other":0.33,"fees":29.58,"refunds":0.0,"cogs":null,"gross_profit":89.42,"margin":75.14,"est_lines":1},{"sku":"NH-BSK-FOLD-M","asin":"B0NH5N4D8P","orders":2,"units":2,"sales":118.0,"promo":0.0,"comm":18.04,"fba":17.38,"other":0.33,"fees":35.75,"refunds":0.0,"cogs":null,"gross_profit":82.25,"margin":69.7,"est_lines":0},{"sku":"NH-MUG-2PC","asin":"B0NH38WR0J","orders":2,"units":2,"sales":118.0,"promo":0.0,"comm":17.64,"fba":18.78,"other":0.21,"fees":36.63,"refunds":0.0,"cogs":null,"gross_profit":81.37,"margin":68.96,"est_lines":1},{"sku":"NH-BAG-12PC","asin":"B0NHIJYKE6","orders":1,"units":1,"sales":79.0,"promo":0.0,"comm":6.32,"fba":5.51,"other":0.12,"fees":11.95,"refunds":0.0,"cogs":null,"gross_profit":67.05,"margin":84.87,"est_lines":1},{"sku":"NH-CLK-BED","asin":"B0NHDH4SSF","orders":1,"units":1,"sales":65.0,"promo":0.0,"comm":1.5,"fba":4.62,"other":0.0,"fees":6.12,"refunds":65.0,"cogs":null,"gross_profit":-6.12,"margin":-9.42,"est_lines":0},{"sku":"NH-ORG-S","asin":"B0NHBRKY29","orders":1,"units":1,"sales":45.89,"promo":3.11,"comm":6.9,"fba":6.44,"other":0.25,"fees":13.59,"refunds":0.0,"cogs":null,"gross_profit":32.3,"margin":70.39,"est_lines":0},{"sku":"NH-PAN-24","asin":"B0NHTGDBUQ","orders":0,"units":0,"sales":0.0,"promo":0.0,"comm":-9.16,"fba":0.0,"other":0.0,"fees":-9.16,"refunds":74.82,"cogs":null,"gross_profit":-65.66,"margin":null,"est_lines":0}],"last_month":[{"sku":"NH-BTL-750-BLK","asin":"B0NHCBF0E2","orders":93,"units":114,"sales":9955.98,"promo":190.02,"comm":1451.68,"fba":826.99,"other":28.21,"fees":2306.88,"refunds":356.0,"cogs":null,"gross_profit":7293.1,"margin":73.25,"est_lines":0},{"sku":"NH-PIL-STD","asin":"B0NH0MOUKY","orders":44,"units":56,"sales":7715.73,"promo":68.27,"comm":1124.27,"fba":765.88,"other":19.51,"fees":1909.66,"refunds":278.0,"cogs":null,"gross_profit":5528.07,"margin":71.65,"est_lines":0},{"sku":"NH-MAT-10MM","asin":"B0NHA4TWVU","orders":40,"units":55,"sales":6342.1,"promo":202.9,"comm":956.53,"fba":563.69,"other":15.26,"fees":1535.48,"refunds":0.0,"cogs":null,"gross_profit":4806.62,"margin":75.79,"est_lines":0},{"sku":"NH-DIF-MINI","asin":"B0NHXLEBA8","orders":64,"units":75,"sales":5803.52,"promo":121.48,"comm":858.23,"fba":633.16,"other":13.96,"fees":1505.35,"refunds":79.0,"cogs":null,"gross_profit":4219.17,"margin":72.7,"est_lines":0},{"sku":"NH-MAT-6MM","asin":"B0NHIRI702","orders":34,"units":39,"sales":3358.71,"promo":112.29,"comm":449.43,"fba":394.78,"other":9.96,"fees":854.17,"refunds":437.21,"cogs":null,"gross_profit":2067.33,"margin":61.55,"est_lines":0},{"sku":"NH-PIL-CONTOUR","asin":"B0NHFC5CJU","orders":14,"units":17,"sales":2641.76,"promo":61.24,"comm":374.77,"fba":240.79,"other":3.85,"fees":619.41,"refunds":159.0,"cogs":null,"gross_profit":1863.35,"margin":70.53,"est_lines":0},{"sku":"NH-LMP-DIM","asin":"B0NHIWVT97","orders":20,"units":24,"sales":2560.52,"promo":55.48,"comm":344.59,"fba":209.88,"other":5.28,"fees":559.75,"refunds":327.0,"cogs":null,"gross_profit":1673.77,"margin":65.37,"est_lines":0},{"sku":"NH-JAR-SET6","asin":"B0NHBDYU1V","orders":14,"units":19,"sales":2442.19,"promo":8.81,"comm":367.85,"fba":178.72,"other":5.32,"fees":551.89,"refunds":0.0,"cogs":null,"gross_profit":1890.3,"margin":77.4,"est_lines":0},{"sku":"NH-BTL-750-SND","asin":"B0NHH7JSDN","orders":19,"units":23,"sales":1992.69,"promo":54.31,"comm":289.11,"fba":172.23,"other":5.47,"fees":466.81,"refunds":89.0,"cogs":null,"gross_profit":1436.88,"margin":72.11,"est_lines":0},{"sku":"NH-MUG-6PC","asin":"B0NHKQBZLG","orders":11,"units":16,"sales":1712.56,"promo":31.44,"comm":256.88,"fba":151.65,"other":1.98,"fees":410.51,"refunds":0.0,"cogs":null,"gross_profit":1302.05,"margin":76.03,"est_lines":0},{"sku":"NH-ORG-L","asin":"B0NHH0AIH5","orders":14,"units":19,"sales":1691.0,"promo":0.0,"comm":251.66,"fba":117.89,"other":2.79,"fees":372.34,"refunds":0.0,"cogs":null,"gross_profit":1318.66,"margin":77.98,"est_lines":0},{"sku":"NH-ORG-M","asin":"B0NHXST7QB","orders":15,"units":21,"sales":1386.91,"promo":62.09,"comm":200.84,"fba":140.16,"other":4.19,"fees":345.19,"refunds":61.3,"cogs":null,"gross_profit":980.42,"margin":70.69,"est_lines":0},{"sku":"NH-DIF-LED-WD","asin":"B0NH86L84W","orders":7,"units":10,"sales":1290.0,"promo":0.0,"comm":192.68,"fba":87.8,"other":2.12,"fees":282.6,"refunds":0.0,"cogs":null,"gross_profit":1007.4,"margin":78.09,"est_lines":0},{"sku":"NH-TWL-3PC-WHT","asin":"B0NH93T1Z6","orders":5,"units":8,"sales":1192.0,"promo":0.0,"comm":177.07,"fba":97.11,"other":1.17,"fees":275.35,"refunds":0.0,"cogs":null,"gross_profit":916.65,"margin":76.9,"est_lines":0},{"sku":"NH-TWL-3PC-GRY","asin":"B0NH1UC4N4","orders":5,"units":8,"sales":1192.0,"promo":0.0,"comm":176.99,"fba":97.97,"other":3.53,"fees":278.49,"refunds":0.0,"cogs":null,"gross_profit":913.51,"margin":76.64,"est_lines":0},{"sku":"NH-MUG-4PC","asin":"B0NHPAZ3D1","orders":11,"units":15,"sales":1185.0,"promo":0.0,"comm":169.61,"fba":139.83,"other":4.49,"fees":313.93,"refunds":79.0,"cogs":null,"gross_profit":792.07,"margin":66.84,"est_lines":0},{"sku":"NH-BTL-1000-STL","asin":"B0NHV2HG9M","orders":9,"units":10,"sales":1066.03,"promo":23.97,"comm":160.35,"fba":80.6,"other":1.75,"fees":242.7,"refunds":0.0,"cogs":null,"gross_profit":823.33,"margin":77.23,"est_lines":0},{"sku":"NH-TWL-6PC-WHT","asin":"B0NHZU1RIT","orders":4,"units":4,"sales":1032.47,"promo":43.53,"comm":153.8,"fba":47.84,"other":1.1,"fees":202.74,"refunds":0.0,"cogs":null,"gross_profit":829.73,"margin":80.36,"est_lines":0},{"sku":"NH-PAN-28","asin":"B0NHAZA9IC","orders":7,"units":10,"sales":970.7,"promo":19.3,"comm":148.14,"fba":101.56,"other":1.92,"fees":251.62,"refunds":0.0,"cogs":null,"gross_profit":719.08,"margin":74.08,"est_lines":0},{"sku":"NH-JAR-SET4","asin":"B0NHX1SOT7","orders":8,"units":10,"sales":890.0,"promo":0.0,"comm":132.62,"fba":101.96,"other":2.03,"fees":236.61,"refunds":0.0,"cogs":null,"gross_profit":653.39,"margin":73.41,"est_lines":0},{"sku":"NH-CLK-BED","asin":"B0NHDH4SSF","orders":12,"units":13,"sales":835.19,"promo":9.81,"comm":116.43,"fba":62.32,"other":2.93,"fees":181.68,"refunds":65.0,"cogs":null,"gross_profit":588.51,"margin":70.46,"est_lines":0},{"sku":"NH-BAG-12PC","asin":"B0NHIJYKE6","orders":8,"units":10,"sales":762.74,"promo":27.26,"comm":61.51,"fba":55.06,"other":0.57,"fees":117.14,"refunds":0.0,"cogs":null,"gross_profit":645.6,"margin":84.64,"est_lines":0},{"sku":"NH-DIF-LED-WH","asin":"B0NHN00TSJ","orders":5,"units":6,"sales":762.74,"promo":11.26,"comm":112.94,"fba":55.38,"other":0.95,"fees":169.27,"refunds":0.0,"cogs":null,"gross_profit":593.47,"margin":77.81,"est_lines":0},{"sku":"NH-LMP-USB","asin":"B0NHUEH7Z4","orders":8,"units":8,"sales":712.0,"promo":0.0,"comm":95.95,"fba":63.61,"other":1.95,"fees":161.51,"refunds":89.0,"cogs":null,"gross_profit":461.49,"margin":64.82,"est_lines":0},{"sku":"NH-PAN-24","asin":"B0NHTGDBUQ","orders":6,"units":8,"sales":614.17,"promo":17.83,"comm":82.49,"fba":75.21,"other":2.32,"fees":160.02,"refunds":74.82,"cogs":null,"gross_profit":379.33,"margin":61.76,"est_lines":0},{"sku":"NH-ORG-S","asin":"B0NHBRKY29","orders":8,"units":11,"sales":526.56,"promo":12.44,"comm":79.38,"fba":68.9,"other":1.15,"fees":149.43,"refunds":0.0,"cogs":null,"gross_profit":377.13,"margin":71.62,"est_lines":0},{"sku":"NH-MEAL-8PC","asin":"B0NHT5PGII","orders":3,"units":3,"sales":488.92,"promo":18.08,"comm":72.99,"fba":33.1,"other":1.26,"fees":107.35,"refunds":0.0,"cogs":null,"gross_profit":381.57,"margin":78.04,"est_lines":0},{"sku":"NH-MEAL-5PC","asin":"B0NHJZMACT","orders":4,"units":4,"sales":476.0,"promo":0.0,"comm":57.12,"fba":46.07,"other":1.74,"fees":104.93,"refunds":119.0,"cogs":null,"gross_profit":252.07,"margin":52.96,"est_lines":0},{"sku":"NH-BSK-FOLD-M","asin":"B0NH5N4D8P","orders":7,"units":7,"sales":413.0,"promo":0.0,"comm":62.31,"fba":61.71,"other":1.87,"fees":125.89,"refunds":0.0,"cogs":null,"gross_profit":287.11,"margin":69.52,"est_lines":0},{"sku":"NH-MUG-2PC","asin":"B0NH38WR0J","orders":6,"units":6,"sales":342.85,"promo":11.15,"comm":51.89,"fba":56.12,"other":1.63,"fees":109.64,"refunds":0.0,"cogs":null,"gross_profit":233.21,"margin":68.02,"est_lines":0},{"sku":"NH-BTL-500-BLK","asin":"B0NHFP7274","orders":3,"units":5,"sales":337.52,"promo":7.48,"comm":51.22,"fba":37.83,"other":0.0,"fees":89.05,"refunds":0.0,"cogs":null,"gross_profit":248.47,"margin":73.62,"est_lines":0},{"sku":"NH-BAG-6PC","asin":"B0NHA4ZHC5","orders":6,"units":6,"sales":263.18,"promo":6.82,"comm":20.97,"fba":32.57,"other":0.97,"fees":54.51,"refunds":0.0,"cogs":null,"gross_profit":208.67,"margin":79.29,"est_lines":0},{"sku":"NH-MEAL-3PC","asin":"B0NHOHT8YV","orders":1,"units":1,"sales":79.0,"promo":0.0,"comm":11.68,"fba":11.27,"other":0.0,"fees":22.95,"refunds":0.0,"cogs":null,"gross_profit":56.05,"margin":70.95,"est_lines":0},{"sku":"NH-BSK-FOLD-L","asin":"B0NHKRCNX9","orders":1,"units":1,"sales":79.0,"promo":0.0,"comm":12.07,"fba":8.59,"other":0.48,"fees":21.14,"refunds":0.0,"cogs":null,"gross_profit":57.86,"margin":73.24,"est_lines":0}]},"payouts":[{"id":"10M2JP4X","status":"Open","transfer":"","start":"2026-12-04 00:00","end":"","total":3285.92,"events":null,"diff":null,"transfer_date":""},{"id":"J0CTZRVH","status":"Closed","transfer":"Succeeded","start":"2026-11-29 00:00","end":"2026-12-04 00:00","total":4985.91,"events":102,"diff":0.0,"transfer_date":"2026-12-04 00:00"},{"id":"C198U9EW","status":"Closed","transfer":"Succeeded","start":"2026-11-22 00:00","end":"2026-11-29 00:00","total":7453.59,"events":159,"diff":0.0,"transfer_date":"2026-11-29 00:00"},{"id":"8F15V6OA","status":"Closed","transfer":"Succeeded","start":"2026-11-15 00:00","end":"2026-11-22 00:00","total":5788.28,"events":131,"diff":0.0,"transfer_date":"2026-11-22 00:00"},{"id":"4QHZRDN3","status":"Closed","transfer":"Succeeded","start":"2026-11-08 00:00","end":"2026-11-15 00:00","total":5521.77,"events":122,"diff":0.0,"transfer_date":"2026-11-15 00:00"},{"id":"NGSWEH0J","status":"Closed","transfer":"Succeeded","start":"2026-11-01 00:00","end":"2026-11-08 00:00","total":5728.14,"events":114,"diff":0.0,"transfer_date":"2026-11-08 00:00"}],"covered_ads":{"sales":73878.87}},"SAR":{"currency":"SAR","cutoff":"2026-11-27","periods":{"today":{"orders":3,"units":4,"gross":357.0,"promo":10.74,"sales":346.26,"comm":51.94,"fba":31.22,"other":0.81,"fees_est":83.97,"sales_est":346.26,"refunds":0.0,"fees":83.97,"gross_profit":262.29,"ads":0.0,"service":0.0,"adjust":0.0,"net_payout":0.0,"payout_cover":"none","cogs":null},"yesterday":{"orders":5,"units":6,"gross":458.0,"promo":5.34,"sales":452.66,"comm":60.46,"fba":54.04,"other":1.35,"fees_est":123.29,"sales_est":452.66,"refunds":61.0,"fees":115.85,"gross_profit":275.81,"ads":0.0,"service":0.0,"adjust":0.0,"net_payout":0.0,"payout_cover":"none","cogs":null},"last7":{"orders":25,"units":32,"gross":3049.0,"promo":86.13,"sales":2962.87,"comm":405.05,"fba":280.51,"other":7.35,"fees_est":732.29,"sales_est":2962.87,"refunds":327.0,"fees":692.91,"gross_profit":1942.96,"ads":0.0,"service":0.0,"adjust":0.0,"net_payout":0.0,"payout_cover":"none","cogs":null},"mtd":{"orders":18,"units":22,"gross":2010.0,"promo":63.14,"sales":1946.86,"comm":284.58,"fba":184.91,"other":4.77,"fees_est":481.7,"sales_est":1946.86,"refunds":61.0,"fees":474.26,"gross_profit":1411.6,"ads":0.0,"service":0.0,"adjust":0.0,"net_payout":0.0,"payout_cover":"none","cogs":null},"last_month":{"orders":95,"units":133,"gross":14526.0,"promo":251.62,"sales":14274.38,"comm":2023.73,"fba":1278.11,"other":31.14,"fees_est":449.22,"sales_est":1787.94,"refunds":973.91,"fees":3332.98,"gross_profit":9967.49,"ads":1056.06,"service":41.15,"adjust":8.0,"net_payout":7773.62,"payout_cover":"partial","cogs":null},"all":{"orders":113,"units":155,"gross":16536.0,"promo":314.76,"sales":16221.24,"comm":2308.31,"fba":1463.02,"other":35.91,"fees_est":930.92,"sales_est":3734.8,"refunds":1034.91,"fees":3807.24,"gross_profit":11379.09,"ads":1056.06,"service":41.15,"adjust":8.0,"net_payout":7773.62,"payout_cover":"partial","cogs":null}},"daily":[{"date":"2026-11-01","orders":3,"units":3,"sales":267.25,"refunds":0.0,"fees":65.95,"gross_profit":201.3},{"date":"2026-11-02","orders":2,"units":3,"sales":440.0,"refunds":0.0,"fees":96.12,"gross_profit":343.88},{"date":"2026-11-03","orders":1,"units":2,"sales":183.0,"refunds":0.0,"fees":47.67,"gross_profit":135.33},{"date":"2026-11-04","orders":3,"units":3,"sales":306.0,"refunds":0.0,"fees":71.69,"gross_profit":234.31},{"date":"2026-11-05","orders":3,"units":4,"sales":501.0,"refunds":0.0,"fees":117.02,"gross_profit":383.98},{"date":"2026-11-06","orders":4,"units":6,"sales":731.9,"refunds":0.0,"fees":164.16,"gross_profit":567.74},{"date":"2026-11-07","orders":1,"units":1,"sales":74.91,"refunds":0.0,"fees":19.24,"gross_profit":55.67},{"date":"2026-11-08","orders":5,"units":10,"sales":863.01,"refunds":0.0,"fees":229.87,"gross_profit":633.14},{"date":"2026-11-09","orders":1,"units":1,"sales":102.0,"refunds":0.0,"fees":24.69,"gross_profit":77.31},{"date":"2026-11-10","orders":4,"units":7,"sales":596.61,"refunds":0.0,"fees":165.61,"gross_profit":431.0},{"date":"2026-11-11","orders":3,"units":6,"sales":530.0,"refunds":0.0,"fees":134.19,"gross_profit":395.81},{"date":"2026-11-12","orders":1,"units":1,"sales":277.0,"refunds":0.0,"fees":54.57,"gross_profit":222.43},{"date":"2026-11-13","orders":4,"units":6,"sales":686.54,"refunds":0.0,"fees":161.33,"gross_profit":525.21},{"date":"2026-11-14","orders":4,"units":4,"sales":374.23,"refunds":0.0,"fees":94.17,"gross_profit":280.06},{"date":"2026-11-15","orders":2,"units":2,"sales":225.0,"refunds":0.0,"fees":56.06,"gross_profit":168.94},{"date":"2026-11-16","orders":4,"units":7,"sales":579.0,"refunds":0.0,"fees":152.74,"gross_profit":426.26},{"date":"2026-11-17","orders":4,"units":4,"sales":573.0,"refunds":0.0,"fees":127.08,"gross_profit":445.92},{"date":"2026-11-18","orders":3,"units":4,"sales":645.0,"refunds":135.91,"fees":121.83,"gross_profit":387.26},{"date":"2026-11-19","orders":4,"units":5,"sales":425.8,"refunds":0.0,"fees":111.0,"gross_profit":314.8},{"date":"2026-11-20","orders":3,"units":3,"sales":278.0,"refunds":0.0,"fees":71.61,"gross_profit":206.39},{"date":"2026-11-21","orders":4,"units":4,"sales":552.0,"refunds":0.0,"fees":122.39,"gross_profit":429.61},{"date":"2026-11-22","orders":4,"units":5,"sales":531.0,"refunds":0.0,"fees":128.9,"gross_profit":402.1},{"date":"2026-11-23","orders":3,"units":3,"sales":223.0,"refunds":295.0,"fees":26.84,"gross_profit":-98.84},{"date":"2026-11-24","orders":3,"units":5,"sales":653.0,"refunds":0.0,"fees":149.68,"gross_profit":503.32},{"date":"2026-11-25","orders":3,"units":4,"sales":387.0,"refunds":0.0,"fees":100.97,"gross_profit":286.03},{"date":"2026-11-26","orders":3,"units":5,"sales":581.19,"refunds":277.0,"fees":98.01,"gross_profit":206.18},{"date":"2026-11-27","orders":4,"units":6,"sales":900.0,"refunds":0.0,"fees":202.31,"gross_profit":697.69},{"date":"2026-11-28","orders":5,"units":9,"sales":771.93,"refunds":0.0,"fees":198.63,"gross_profit":573.3},{"date":"2026-11-29","orders":4,"units":6,"sales":681.01,"refunds":0.0,"fees":164.56,"gross_profit":516.45},{"date":"2026-11-30","orders":3,"units":4,"sales":335.0,"refunds":266.0,"fees":54.09,"gross_profit":14.91},{"date":"2026-12-01","orders":5,"units":5,"sales":562.0,"refunds":0.0,"fees":128.78,"gross_profit":433.22},{"date":"2026-12-02","orders":2,"units":2,"sales":194.0,"refunds":0.0,"fees":45.92,"gross_profit":148.08},{"date":"2026-12-03","orders":3,"units":5,"sales":391.94,"refunds":0.0,"fees":99.74,"gross_profit":292.2},{"date":"2026-12-04","orders":5,"units":6,"sales":452.66,"refunds":61.0,"fees":115.85,"gross_profit":275.81},{"date":"2026-12-05","orders":3,"units":4,"sales":346.26,"refunds":0.0,"fees":83.97,"gross_profit":262.29}],"skus":{"last7":[{"sku":"NH-ORG-L","asin":"B0NH5Y34CL","orders":8,"units":10,"sales":879.65,"promo":40.35,"comm":131.94,"fba":71.4,"other":1.8,"fees":205.14,"refunds":0.0,"cogs":null,"gross_profit":674.51,"margin":76.68,"est_lines":8},{"sku":"NH-PAN-28","asin":"B0NHB7IED0","orders":6,"units":7,"sales":714.0,"promo":0.0,"comm":107.1,"fba":64.61,"other":1.89,"fees":173.6,"refunds":0.0,"cogs":null,"gross_profit":540.4,"margin":75.69,"est_lines":6},{"sku":"NH-PAN-24","asin":"B0NHKLP8UN","orders":6,"units":6,"sales":466.77,"promo":19.23,"comm":70.02,"fba":58.8,"other":1.62,"fees":130.44,"refunds":0.0,"cogs":null,"gross_profit":336.33,"margin":72.05,"est_lines":6},{"sku":"NH-MUG-2PC","asin":"B0NH87564B","orders":5,"units":5,"sales":292.95,"promo":12.05,"comm":36.5,"fba":46.45,"other":1.05,"fees":84.0,"refunds":61.0,"cogs":null,"gross_profit":147.95,"margin":50.5,"est_lines":5},{"sku":"NH-DIF-LED-WH","asin":"B0NHQG8JVU","orders":2,"units":2,"sales":266.0,"promo":0.0,"comm":7.96,"fba":17.74,"other":0.42,"fees":26.12,"refunds":266.0,"cogs":null,"gross_profit":-26.12,"margin":-9.82,"est_lines":2},{"sku":"NH-TWL-6PC-WHT","asin":"B0NH5IBI18","orders":1,"units":1,"sales":262.5,"promo":14.5,"comm":39.38,"fba":13.4,"other":0.36,"fees":53.14,"refunds":0.0,"cogs":null,"gross_profit":209.36,"margin":79.76,"est_lines":1},{"sku":"NH-DIF-MINI","asin":"B0NHKRSD18","orders":1,"units":1,"sales":81.0,"promo":0.0,"comm":12.15,"fba":8.11,"other":0.21,"fees":20.47,"refunds":0.0,"cogs":null,"gross_profit":60.53,"margin":74.73,"est_lines":1}],"last_month":[{"sku":"NH-TWL-6PC-WHT","asin":"B0NH5IBI18","orders":12,"units":12,"sales":3261.04,"promo":62.96,"comm":455.36,"fba":160.06,"other":4.01,"fees":619.43,"refunds":277.0,"cogs":null,"gross_profit":2364.61,"margin":72.51,"est_lines":1},{"sku":"NH-PAN-24","asin":"B0NHKLP8UN","orders":29,"units":38,"sales":2973.59,"promo":104.41,"comm":410.52,"fba":372.57,"other":10.31,"fees":793.4,"refunds":297.91,"cogs":null,"gross_profit":1882.28,"margin":63.3,"est_lines":6},{"sku":"NH-PAN-28","asin":"B0NHB7IED0","orders":27,"units":29,"sales":2884.74,"promo":73.26,"comm":434.27,"fba":268.53,"other":7.3,"fees":710.1,"refunds":0.0,"cogs":null,"gross_profit":2174.64,"margin":75.38,"est_lines":3},{"sku":"NH-DIF-LED-WH","asin":"B0NHQG8JVU","orders":11,"units":14,"sales":1862.0,"promo":0.0,"comm":230.43,"fba":124.52,"other":1.4,"fees":356.35,"refunds":399.0,"cogs":null,"gross_profit":1106.65,"margin":59.43,"est_lines":0},{"sku":"NH-ORG-L","asin":"B0NH5Y34CL","orders":13,"units":14,"sales":1288.0,"promo":0.0,"comm":194.0,"fba":100.83,"other":2.42,"fees":297.25,"refunds":0.0,"cogs":null,"gross_profit":990.75,"margin":76.92,"est_lines":3},{"sku":"NH-MUG-2PC","asin":"B0NH87564B","orders":12,"units":15,"sales":910.1,"promo":4.9,"comm":136.46,"fba":140.18,"other":2.07,"fees":278.71,"refunds":0.0,"cogs":null,"gross_profit":631.39,"margin":69.38,"est_lines":2},{"sku":"NH-MEAL-5PC","asin":"B0NHYNOCON","orders":5,"units":5,"sales":615.0,"promo":0.0,"comm":91.32,"fba":62.55,"other":2.74,"fees":156.61,"refunds":0.0,"cogs":null,"gross_profit":458.39,"margin":74.53,"est_lines":0},{"sku":"NH-DIF-MINI","asin":"B0NHKRSD18","orders":6,"units":6,"sales":479.91,"promo":6.09,"comm":71.37,"fba":48.87,"other":0.89,"fees":121.13,"refunds":0.0,"cogs":null,"gross_profit":358.78,"margin":74.76,"est_lines":1}]},"payouts":[{"id":"UVORGHZQ","status":"Open","transfer":"","start":"2026-11-28 00:00","end":"","total":2516.26,"events":null,"diff":null,"transfer_date":""},{"id":"45GDO6V5","status":"Closed","transfer":"Succeeded","start":"2026-11-15 00:00","end":"2026-11-28 00:00","total":3604.37,"events":71,"diff":0.0,"transfer_date":"2026-11-28 00:00"},{"id":"WYMZZ1D3","status":"Closed","transfer":"Succeeded","start":"2026-11-01 00:00","end":"2026-11-15 00:00","total":4169.25,"events":54,"diff":0.0,"transfer_date":"2026-11-15 00:00"}],"covered_ads":{"sales":16221.24}}}};
+(function () {
+  "use strict";
+  var PKEYS = ["today", "yesterday", "last7", "mtd", "last_month"];
+  var PLABEL = { today: "Today", yesterday: "Yesterday", last7: "7 days", mtd: "Month to date", last_month: "Last month" };
+  var SKU_P = ["last_month", "last7"];
+  var SKU_L = { last_month: "November", last7: "7 days" };
+  var state = { data: DATA, mkt: "AED", per: "last_month", skuPer: "last_month", sort: "sales", q: "", all: false };
+
+  function $(id) { return document.getElementById(id); }
+  function nf(n, d) {
+    if (n === null || n === undefined || isNaN(n)) return "—";
+    return Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function money(n, cur) { return cur + " " + nf(n, 2); }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function clsNum(n, text) { return '<span class="' + (n < 0 ? "neg" : "") + '">' + esc(text) + "</span>"; }
+  function dmy(iso) { var p = iso.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
+  function dm(iso) { var p = iso.split("-"); return p[2] + "." + p[1]; }
+  function fmtDay(iso) { return iso ? dm(iso) : "—"; }
+  function fmtTs(s) {
+    if (!s) return "—";
+    var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    return m ? m[3] + "." + m[2] + " " + m[4] + ":" + m[5] : s;
+  }
+  function prange(k) {
+    var b = state.data.bounds[k];
+    return b[0] === b[1] ? dmy(b[0]) : dm(b[0]) + "–" + dmy(b[1]);
+  }
+  function cut() { return state.data.cur[state.mkt].cutoff; }
+
+  function period(cur, key) {
+    var m = state.data.cur[cur].periods[key];
+    var sales = m.sales || 0, gp = m.gross_profit || 0;
+    return {
+      m: m, sales: sales, orders: m.orders || 0, units: m.units || 0, promo: m.promo || 0, refunds: m.refunds || 0,
+      comm: m.comm || 0, fba: m.fba || 0, other: m.other || 0, fees: m.fees || 0, est: m.fees_est || 0, gp: gp,
+      margin: sales > 0 ? (gp / sales) * 100 : null, ads: m.ads || 0, service: m.service || 0, adjust: m.adjust || 0,
+      net: m.net_payout || 0, cover: m.payout_cover, known: m.payout_cover !== "none",
+      afterAds: gp - (m.ads || 0) - (m.service || 0) + (m.adjust || 0)
+    };
+  }
+
+  function renderMeta() {
+    var d = state.data;
+    $("meta").textContent = "Data as of " + d.generated_at + ". Orders since " + dmy(d.orders_from) +
+      ", payouts closed through " + dmy(cut()) + ". Profit before cost of goods, currencies are not mixed.";
+  }
+
+  function renderAlert() {
+    var box = $("ads-alert");
+    if (state.mkt !== "AED") { box.className = "hide"; box.innerHTML = ""; return; }
+    var r = state.data.cur.AED, c = r.cutoff, s = 0, g = 0;
+    r.daily.forEach(function (d) { if (d.date <= c) { s += d.sales; g += d.gross_profit; } });
+    var a = r.periods.all, left = g - a.ads - a.service + a.adjust;
+    box.className = "alert";
+    box.innerHTML = "<div><b>Advertising takes " + nf(a.ads / g * 100, 0) + "% of AE gross profit.</b> For closed payouts through " + dm(c) +
+      ", sales of AED " + nf(s, 0) + " (01–" + dm(c) + ") give gross profit of AED " + nf(g, 0) + "; advertising of AED " + nf(a.ads, 0) +
+      " and service fees of AED " + nf(a.service, 0) + " leave about AED " + nf(left, 0) +
+      " before cost of goods. Advertising is counted by payout event date, so the estimate is approximate.</div>";
+  }
+
+  function renderPeriodBar() {
+    $("period-bar").innerHTML = PKEYS.map(function (k) {
+      return '<button type="button" class="chip' + (state.per === k ? " on" : "") + '" data-per="' + k + '">' + PLABEL[k] + "</button>";
+    }).join("");
+  }
+
+  function renderKpis() {
+    var cur = state.mkt, x = period(cur, state.per), c = cut();
+    function adsVal() { return x.known ? money(x.ads, cur) : "n/a"; }
+    function netVal() { return x.known ? money(x.net, cur) : "n/a"; }
+    function adsDet() {
+      if (!x.known) return "payouts for the period are not closed";
+      return x.cover === "partial" ? "partial, through " + dm(c) : "from closed payouts";
+    }
+    var tiles = [
+      { l: "Net sales", v: money(x.sales, cur), h: nf(x.orders, 0) + " orders, " + nf(x.units, 0) + " units" },
+      { l: "Refunds", v: money(x.refunds, cur), h: "by refund date", red: x.refunds > 0 },
+      { l: "Amazon fees", v: money(x.fees, cur), h: "ref. " + nf(x.comm, 0) + " · FBA " + nf(x.fba, 0) + " · other " + nf(x.other, 0) },
+      { l: "Discounts and promos", v: money(x.promo, cur), h: "already deducted from sales" },
+      { l: "Gross profit", v: money(x.gp, cur), h: "before ads and cost of goods", grn: x.gp >= 0, red: x.gp < 0 },
+      { l: "Gross margin", v: x.margin === null ? "—" : nf(x.margin, 1) + " %", h: "of net sales" },
+      { l: "Ads from payouts", v: adsVal(), h: adsDet(), amb: true },
+      { l: "Net payout", v: netVal(), h: adsDet() }
+    ];
+    $("kpis").innerHTML = tiles.map(function (t) {
+      var k = "kpi";
+      if (t.red) k += " red"; else if (t.grn) k += " grn"; else if (t.amb) k += " amb";
+      return '<div class="' + k + '"><div class="l">' + esc(t.l) + '</div><div class="v">' + esc(t.v) + '</div><div class="h">' + esc(t.h) + "</div></div>";
+    }).join("");
+  }
+
+  function star(x, v) {
+    if (!x.known) return "n/a";
+    return money(v, state.mkt) + (x.cover === "partial" ? " *" : "");
+  }
+
+  function renderPeriodTable() {
+    var cur = state.mkt;
+    var rows = [
+      ["Net sales", function (x) { return money(x.sales, cur); }],
+      ["Orders", function (x) { return nf(x.orders, 0); }],
+      ["Units", function (x) { return nf(x.units, 0); }],
+      ["Discounts and promos (already deducted)", function (x) { return money(x.promo, cur); }],
+      ["Refunds", function (x) { return money(x.refunds, cur); }],
+      ["Amazon referral fee", function (x) { return money(x.comm, cur); }],
+      ["FBA fulfilment", function (x) { return money(x.fba, cur); }],
+      ["Other fees", function (x) { return money(x.other, cur); }],
+      ["Amazon fees, total", function (x) { return money(x.fees, cur); }],
+      ["of which estimated for orders without payout", function (x) { return money(x.est, cur); }],
+      ["Gross profit before cost of goods", function (x) { return money(x.gp, cur); }],
+      ["Margin", function (x) { return x.margin === null ? "—" : nf(x.margin, 1) + " %"; }],
+      ["Ads from payouts *", function (x) { return star(x, x.ads); }],
+      ["Service fees *", function (x) { return star(x, x.service); }],
+      ["Amazon adjustments *", function (x) { return star(x, x.adjust); }],
+      ["Profit after ads, before cost of goods *", function (x) { return star(x, x.afterAds); }],
+      ["Net payout *", function (x) { return star(x, x.net); }]
+    ];
+    var head = "<tr><th>Metric</th>" + PKEYS.map(function (k) { return "<th class='num'>" + PLABEL[k] + "</th>"; }).join("") + "</tr>";
+    var body = rows.map(function (row, i) {
+      var tds = PKEYS.map(function (k) { return "<td class='num'>" + esc(row[1](period(cur, k))) + "</td>"; }).join("");
+      return "<tr" + (i === 10 ? ' class="tot"' : "") + "><td>" + esc(row[0]) + "</td>" + tds + "</tr>";
+    }).join("");
+    $("period-table").innerHTML = "<table class='t'><thead>" + head + "</thead><tbody>" + body + "</tbody></table>";
+    $("period-note").textContent = "Period: " + prange(state.per) + ", dates in UTC+5. Values marked * come from closed payouts (through " + dm(cut()) +
+      ") and are understated for periods with partial coverage. “n/a” means the payouts for the period are not closed yet. Amazon fees for orders without a payout are estimated at average SKU rates.";
+  }
+
+  function renderChart() {
+    var cur = state.mkt, days = state.data.cur[cur].daily || [];
+    var w = 1100, h = 360, l = 64, r = 16, t = 16, b = 36, iw = w - l - r, ih = h - t - b;
+    var sales = days.map(function (d) { return d.sales || 0; });
+    var gp = days.map(function (d) { return d.gross_profit || 0; });
+    var max = 0, min = 0;
+    sales.concat(gp).forEach(function (v) { if (v > max) max = v; if (v < min) min = v; });
+    if (max === 0 && min === 0) max = 1;
+    var pad = Math.max(20, (max - min) * 0.08);
+    max += pad; if (min < 0) min -= pad; else min = 0;
+    function x(i) { return days.length <= 1 ? l : l + (i / (days.length - 1)) * iw; }
+    function y(v) { return t + (1 - (v - min) / (max - min)) * ih; }
+    function path(arr) { return arr.map(function (v, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); }).join(" "); }
+    var grid = [];
+    for (var i = 0; i <= 4; i++) {
+      var val = min + (max - min) * (1 - i / 4), yy = y(val);
+      grid.push('<line x1="' + l + '" x2="' + (w - r) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="#e2e8f0" />');
+      grid.push('<text x="' + (l - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#64748b">' + nf(val, 0) + "</text>");
+    }
+    var xlab = [];
+    days.forEach(function (d, i) {
+      if (i === 0 || i === days.length - 1 || i % 7 === 0)
+        xlab.push('<text x="' + x(i).toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="11" fill="#64748b">' + esc(fmtDay(d.date)) + "</text>");
+    });
+    var dots = days.map(function (d, i) {
+      return '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(d.sales).toFixed(1) + '" r="3" fill="#1d4ed8" opacity="0"><title>' + dm(d.date) + ' · sales ' + nf(d.sales, 2) + ' · gross profit ' + nf(d.gross_profit, 2) + ' · ' + d.orders + ' orders</title></circle>';
+    }).join("");
+    $("chart").innerHTML = '<svg viewBox="0 0 ' + w + " " + h + '" role="img" aria-label="Sales and gross profit by day">' + grid.join("") +
+      '<path d="' + path(sales) + '" fill="none" stroke="#1d4ed8" stroke-width="2.2" />' +
+      '<path d="' + path(gp) + '" fill="none" stroke="#d97706" stroke-width="2.2" />' + xlab.join("") + "</svg>";
+  }
+
+  function renderCogs() {
+    $("cogs-alert").className = "alert info";
+    $("cogs-alert").innerHTML = "<div><b>Cost of goods is not applied yet.</b> Amazon SKUs are not yet linked to products in the ERP, so there is no unit cost. Once a SKU-to-product cost table is filled in, the cost column and profit after cost of goods will be populated.</div>";
+  }
+
+  function renderSkuBar() {
+    $("sku-period").innerHTML = SKU_P.map(function (k) {
+      return '<button type="button" class="chip' + (state.skuPer === k ? " on" : "") + '" data-skuper="' + k + '">' + SKU_L[k] + "</button>";
+    }).join("");
+  }
+
+  function renderSku() {
+    var cur = state.mkt;
+    var rows = (state.data.cur[cur].skus[state.skuPer] || []).slice();
+    var q = state.q.trim().toLowerCase();
+    if (q) rows = rows.filter(function (r) { return (r.sku || "").toLowerCase().indexOf(q) >= 0 || (r.asin || "").toLowerCase().indexOf(q) >= 0; });
+    rows.sort(function (a, b) {
+      var av, bv;
+      if (state.sort === "gp") { av = a.gross_profit; bv = b.gross_profit; }
+      else if (state.sort === "units") { av = a.units; bv = b.units; }
+      else if (state.sort === "margin") { av = a.margin === null ? -999 : a.margin; bv = b.margin === null ? -999 : b.margin; }
+      else { av = a.sales; bv = b.sales; }
+      return (bv || 0) - (av || 0);
+    });
+    var total = rows.length, shown = (state.all || q) ? rows : rows.slice(0, 20);
+    var tot = { units: 0, sales: 0, comm: 0, fba: 0, other: 0, refunds: 0, gp: 0 };
+    shown.forEach(function (r) {
+      tot.units += r.units || 0; tot.sales += r.sales || 0; tot.comm += r.comm || 0; tot.fba += r.fba || 0;
+      tot.other += r.other || 0; tot.refunds += r.refunds || 0; tot.gp += r.gross_profit || 0;
+    });
+    var head = "<tr><th>SKU</th><th>ASIN</th><th class='num'>Units</th><th class='num'>Sales</th><th class='num'>Referral fee</th><th class='num'>FBA</th><th class='num'>Other</th><th class='num'>Refunds</th><th class='num'>Cost of goods</th><th class='num'>Profit before COGS</th><th class='num'>Margin</th></tr>";
+    function rowHtml(r, isTot) {
+      var mg = r.margin;
+      return "<tr" + (isTot ? ' class="tot"' : "") + "><td>" + esc(r.sku) + "</td><td>" + esc(r.asin || "") + "</td>" +
+        "<td class='num'>" + nf(r.units, 0) + "</td><td class='num'>" + nf(r.sales, 2) + "</td><td class='num'>" + nf(r.comm, 2) + "</td>" +
+        "<td class='num'>" + nf(r.fba, 2) + "</td><td class='num'>" + nf(r.other, 2) + "</td><td class='num'>" + nf(r.refunds, 2) + "</td>" +
+        "<td class='num'>—</td><td class='num'>" + clsNum(r.gp, nf(r.gp, 2)) + "</td>" +
+        "<td class='num'>" + (mg === null || mg === undefined ? "—" : clsNum(mg, nf(mg, 1) + " %")) + "</td></tr>";
+    }
+    var body = shown.map(function (r) {
+      return rowHtml({ sku: r.sku, asin: r.asin, units: r.units, sales: r.sales, comm: r.comm, fba: r.fba, other: r.other, refunds: r.refunds, gp: r.gross_profit, margin: r.margin }, false);
+    }).join("");
+    body += rowHtml({ sku: "Total for the list", asin: "", units: tot.units, sales: tot.sales, comm: tot.comm, fba: tot.fba, other: tot.other, refunds: tot.refunds, gp: tot.gp, margin: tot.sales > 0 ? (tot.gp / tot.sales) * 100 : null }, true);
+    $("sku-table").innerHTML = "<table class='t'><thead>" + head + "</thead><tbody>" + body + "</tbody></table>";
+    var full = (shown.length === total && !q && state.data.cur[cur].skus[state.skuPer].length === total);
+    $("sku-note").textContent = "Showing " + shown.length + " of " + total + " SKUs, currency " + cur +
+      ". Referral, FBA and other fees: actual from payouts or estimated at SKU rates. Advertising cannot be allocated to SKUs: it arrives in payouts without a product reference." +
+      (full ? " The total row equals the period figures in the table above (net sales and gross profit)." : "");
+  }
+
+  function transferLabel(t) {
+    if (t === "Succeeded") return "Succeeded";
+    if (t === "Failed") return "Failed";
+    if (t === "Unknown") return "Undetermined";
+    return "—";
+  }
+
+  function renderPayouts() {
+    var cur = state.mkt, rows = state.data.cur[cur].payouts || [];
+    var head = "<tr><th>Group</th><th>Status</th><th>Transfer</th><th>Period</th><th class='num'>Amount</th><th class='num'>Events</th><th>Transferred</th></tr>";
+    var body = rows.map(function (g) {
+      var st = g.status === "Open" ? "Open" : "Closed", tr = transferLabel(g.transfer), trc = g.transfer === "Failed" ? "neg" : "";
+      var per = fmtTs(g.start) + (g.end ? " – " + fmtTs(g.end) : " – in progress");
+      return "<tr><td>" + esc(g.id) + "</td><td>" + st + "</td><td class='" + trc + "'>" + esc(tr) + "</td><td>" + esc(per) + "</td><td class='num'>" +
+        money(g.total, cur) + "</td><td class='num'>" + (g.events === null || g.events === undefined ? "—" : nf(g.events, 0)) + "</td><td>" +
+        (g.transfer_date ? esc(fmtTs(g.transfer_date)) : "—") + "</td></tr>";
+    }).join("");
+    $("pay-table").innerHTML = "<table class='t'><thead>" + head + "</thead><tbody>" + body + "</tbody></table>";
+    var closed = rows.filter(function (g) { return g.status === "Closed"; }), sum = 0;
+    closed.forEach(function (g) { sum += g.total; });
+    var all = state.data.cur[cur].periods.all.net_payout;
+    $("pay-note").textContent = "Group amount as in Amazon (total of the group's events). Times are UTC+5. For every closed group the sum of its events equals the group amount (difference 0.00). The closed groups add up to " +
+      money(sum, cur) + ", which equals the net payout in the “since 01.11” period (" + money(all, cur) + ")" + (Math.abs(sum - all) < 0.011 ? " ✔." : " ✘ mismatch.") +
+      " The open group shows the running balance of orders not yet settled, with estimated fees.";
+  }
+
+  function renderAll() {
+    renderMeta(); renderAlert(); renderPeriodBar(); renderKpis(); renderPeriodTable(); renderChart();
+    renderCogs(); renderSkuBar(); renderSku(); renderPayouts();
+    $("foot").textContent = "Northstar Home (fictitious) · Amazon AE (AED) and SA (SAR) · currencies are not mixed · static demo snapshot, all data invented";
+  }
+
+  function bind() {
+    $("mkt-tabs").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-mkt]"); if (!btn) return;
+      state.mkt = btn.getAttribute("data-mkt");
+      Array.prototype.forEach.call($("mkt-tabs").querySelectorAll("button"), function (b) { b.classList.toggle("on", b === btn); });
+      renderAll();
+    });
+    $("period-bar").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-per]"); if (!btn) return;
+      state.per = btn.getAttribute("data-per"); renderAll();
+    });
+    $("sku-period").addEventListener("click", function (e) {
+      var btn = e.target.closest("button[data-skuper]"); if (!btn) return;
+      state.skuPer = btn.getAttribute("data-skuper"); renderSkuBar(); renderSku();
+    });
+    $("sku-sort").addEventListener("change", function (e) { state.sort = e.target.value; renderSku(); });
+    $("sku-q").addEventListener("input", function (e) { state.q = e.target.value; renderSku(); });
+    $("sku-all").addEventListener("change", function (e) { state.all = e.target.checked; renderSku(); });
+  }
+  bind(); renderAll();
+})();
+</script>
+</body>
+</html>

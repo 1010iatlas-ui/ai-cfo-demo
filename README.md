@@ -9,7 +9,7 @@ sports academy in the UAE; the third is a new example with entirely invented dat
 
 1. **Interactive Cash Flow Budget (CFB)** — `demo/cfb.html`
 2. **Driver-based Financial Model** — `demo/fm.html`
-3. **Amazon seller dashboard** — `demo/amazon.html` (**[live demo](https://demo-cfo.82-148-248-178.sslip.io/amazon.html)**)
+3. **Amazon profit dashboard** — `demo/amazon.html` (**[live demo](https://demo-cfo.82-148-248-178.sslip.io/amazon.html)**)
 
 > All company names, venues, people, banks and amounts in this repo are **fictitious**
 > ("Northstar Gymnastics Academy"). The demo is a copy of the real dashboards with names replaced,
@@ -48,27 +48,25 @@ More: [cash flow statement](https://demo-cfo.82-148-248-178.sslip.io/screenshots
 - A reverse calculation finds how many students are needed for a target EBITDA or owner dividend.
 - A detailed monthly P&L tab that reconciles to the model workbook.
 
-## 3. Amazon seller dashboard
+## 3. Amazon profit dashboard
 
 [Open the live demo](https://demo-cfo.82-148-248-178.sslip.io/amazon.html) · file: `demo/amazon.html`
 
-![Amazon seller dashboard](https://demo-cfo.82-148-248-178.sslip.io/screenshots/amazon_dashboard.png)
+![Amazon profit dashboard](https://demo-cfo.82-148-248-178.sslip.io/screenshots/amazon_dashboard.png)
 
-A self-contained page for a **fictitious** UAE home-and-kitchen brand ("Northstar Home") selling through FBA on Amazon.ae and
-Amazon.sa, Dec 2025 – Nov 2026. **Every number is invented**: brand, ASINs, campaigns, prices and volumes. Amazon.sa is converted to AED
-at a fixed demo rate (1 SAR = 0.98 AED); VAT is 5% (UAE) and 15% (KSA).
+A self-contained page for a **fictitious** UAE home-and-kitchen brand ("Northstar Home") on Amazon.ae and Amazon.sa. It follows the layout and
+calculations of a seller profit dashboard that Grok agents refresh daily from Amazon order and payout data, but **every number, SKU and ASIN here is invented**.
+Amazon.ae (AED) and Amazon.sa (SAR) are separate tabs and are never mixed. Profit is shown **before cost of goods**, as in production, where the
+SKU-to-product cost mapping is still to be filled in.
 
-- **KPI tiles:** net sales, orders, units, returns rate, Amazon fees, ad spend, ACoS, TACoS, net payout and margin, each with the change versus the previous period of the same length.
-- **Monthly trend:** net sales by marketplace and net payout for 12 months.
-- **Fee waterfall:** gross sales (incl. VAT) → refunds → VAT → referral fee → FBA fulfilment → storage → advertising → **net payout** → COGS → contribution profit. The page re-checks on screen that the steps add up.
-- **Marketplace and monthly breakdowns** with totals.
-- **Top ASINs:** 12 fake ASINs, sortable, with returns, fees, ad spend, ACoS, payout and margin.
-- **PPC campaigns:** Sponsored Products and Sponsored Brands, impressions, clicks, CTR, CPC, spend, ad sales, ACoS and ROAS. Campaign spend ties to the ad spend in the tiles.
-- **Inventory:** on hand, inbound, units per day and days of cover, flagged "Reorder now" below 21 days and "Overstock" above 90.
-- **Filters:** marketplace, from/to month and quick period buttons.
+- **KPI tiles** for the chosen period (today, yesterday, 7 days, month to date, last month): net sales, refunds, Amazon fees (referral, FBA, other), discounts, gross profit and margin, ads from payouts and net payout.
+- **Metrics by period:** a 17-row table with all five periods side by side. Fees for orders without a payout yet are estimated at SKU averages and shown separately. Values from closed payouts (ads, service fees, adjustments, net payout) are marked `*` when a period is only partly covered and `n/a` when its payouts are not closed.
+- **Daily trend:** sales and gross profit for every day since 1 November. Refunds and returned fees are counted on the refund date.
+- **Products (SKU):** profit per SKU for last month or the last 7 days, with search, sorting and "show all". The total row reconciles to the period table.
+- **Payouts:** settlement groups with status, transfer result, period, amount and event count. The page checks that the closed groups add up to the net payout.
+- **How it is calculated:** sales minus refunds minus Amazon fees is gross profit; ads, service fees and adjustments come from closed payouts only.
 
-All data is generated once and embedded in the page, and every total is summed from the same line-level records, so the figures reconcile.
-In a real setup an agent would load Seller Central settlement and advertising reports into the same structure.
+The data is generated once and embedded in the page, so every total is summed from the same line-level orders, refunds and fees and the figures reconcile.
 
 ## How the Grok agents work
 
