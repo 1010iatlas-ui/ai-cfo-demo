@@ -4,18 +4,19 @@
 
 AI-native finance tools for small and mid-sized businesses, built with **Grok agents**.
 
-This repository holds an **anonymized, static demo** of two tools that already run in production for a multi-venue
-sports academy in the UAE:
+This repository holds an **anonymized, static demo** of finance tools built with Grok agents. The first two run in production for a multi-venue
+sports academy in the UAE; the third is a new example with entirely invented data:
 
 1. **Interactive Cash Flow Budget (CFB)** — `demo/cfb.html`
 2. **Driver-based Financial Model** — `demo/fm.html`
+3. **Amazon seller dashboard** — `demo/amazon.html` (**[live demo](https://demo-cfo.82-148-248-178.sslip.io/amazon.html)**)
 
 > All company names, venues, people, banks and amounts in this repo are **fictitious**
 > ("Northstar Gymnastics Academy"). The demo is a copy of the real dashboards with names replaced,
 > text translated to English and every money amount scaled by one constant factor. Formulas, model structure and
 > logic are unchanged, so all totals still reconcile.
 
-Open `demo/index.html` in a browser. No build step, no server and no external resources are needed.
+Open `demo/index.html` in a browser (or start from the [live demo](https://demo-cfo.82-148-248-178.sslip.io/)). No build step, no server and no external resources are needed.
 
 ## Screenshots
 
@@ -46,6 +47,28 @@ More: [cash flow statement](https://demo-cfo.82-148-248-178.sslip.io/screenshots
 - Cash separately from P&L: term prepayments, rent paid in advance, payroll paid the following month, quarterly VAT, corporate tax (UAE CIT 9% above AED 375,000).
 - A reverse calculation finds how many students are needed for a target EBITDA or owner dividend.
 - A detailed monthly P&L tab that reconciles to the model workbook.
+
+## 3. Amazon seller dashboard
+
+[Open the live demo](https://demo-cfo.82-148-248-178.sslip.io/amazon.html) · file: `demo/amazon.html`
+
+![Amazon seller dashboard](https://demo-cfo.82-148-248-178.sslip.io/screenshots/amazon_dashboard.png)
+
+A self-contained page for a **fictitious** UAE home-and-kitchen brand ("Northstar Home") selling through FBA on Amazon.ae and
+Amazon.sa, Dec 2025 – Nov 2026. **Every number is invented**: brand, ASINs, campaigns, prices and volumes. Amazon.sa is converted to AED
+at a fixed demo rate (1 SAR = 0.98 AED); VAT is 5% (UAE) and 15% (KSA).
+
+- **KPI tiles:** net sales, orders, units, returns rate, Amazon fees, ad spend, ACoS, TACoS, net payout and margin, each with the change versus the previous period of the same length.
+- **Monthly trend:** net sales by marketplace and net payout for 12 months.
+- **Fee waterfall:** gross sales (incl. VAT) → refunds → VAT → referral fee → FBA fulfilment → storage → advertising → **net payout** → COGS → contribution profit. The page re-checks on screen that the steps add up.
+- **Marketplace and monthly breakdowns** with totals.
+- **Top ASINs:** 12 fake ASINs, sortable, with returns, fees, ad spend, ACoS, payout and margin.
+- **PPC campaigns:** Sponsored Products and Sponsored Brands, impressions, clicks, CTR, CPC, spend, ad sales, ACoS and ROAS. Campaign spend ties to the ad spend in the tiles.
+- **Inventory:** on hand, inbound, units per day and days of cover, flagged "Reorder now" below 21 days and "Overstock" above 90.
+- **Filters:** marketplace, from/to month and quick period buttons.
+
+All data is generated once and embedded in the page, and every total is summed from the same line-level records, so the figures reconcile.
+In a real setup an agent would load Seller Central settlement and advertising reports into the same structure.
 
 ## How the Grok agents work
 
