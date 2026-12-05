@@ -21,13 +21,13 @@ Open `demo/index.html` in a browser. No build step, no server and no external re
 
 | Cash Flow Budget — dashboard | Liquidity forecast + payment calendar |
 |---|---|
-| ![CFB dashboard](screenshots/cfb_dashboard.png) | ![Liquidity and payment calendar](screenshots/cfb_liquidity_paycal.png) |
+| ![CFB dashboard](https://demo-cfo.82-148-248-178.sslip.io/screenshots/cfb_dashboard.png) | ![Liquidity and payment calendar](https://demo-cfo.82-148-248-178.sslip.io/screenshots/cfb_liquidity_paycal.png) |
 
 | Financial Model — drivers and scenarios | Financial Model — monthly P&L |
 |---|---|
-| ![Financial model](screenshots/fm_dashboard.png) | ![P&L](screenshots/fm_pnl.png) |
+| ![Financial model](https://demo-cfo.82-148-248-178.sslip.io/screenshots/fm_dashboard.png) | ![P&L](https://demo-cfo.82-148-248-178.sslip.io/screenshots/fm_pnl.png) |
 
-More: `screenshots/cfb_cashflow_statement.png`, `screenshots/cfb_transactions.png`, `screenshots/cfb_occupancy.png`.
+More: [cash flow statement](https://demo-cfo.82-148-248-178.sslip.io/screenshots/cfb_cashflow_statement.png), [transaction log](https://demo-cfo.82-148-248-178.sslip.io/screenshots/cfb_transactions.png), [class occupancy](https://demo-cfo.82-148-248-178.sslip.io/screenshots/cfb_occupancy.png). The PNG files are served from the live demo (the GitHub repo stores the HTML and docs; screenshots are linked from there).
 
 ## 1. Interactive Cash Flow Budget (CFB)
 
